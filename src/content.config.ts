@@ -15,6 +15,8 @@ const work = defineCollection({
     publication_language: z.enum(['sv', 'nb', 'nn', 'da', 'fi', 'is', 'fo', 'sme', 'smj', 'sma', 'smn', 'sms', 'kl', 'fit', 'fkv', 'en', 'other']).optional(),
     publication_language_detail: z.string().optional(),
     is_translation: z.boolean().default(false),
+    // Optional author-specified visual alignment for verse on the website.
+    poetry_alignment: z.enum(['left', 'center']).optional(),
     language_detail: z.string().optional(),
     english_title: z.string().optional(),
     english_summary: z.string().optional(),
