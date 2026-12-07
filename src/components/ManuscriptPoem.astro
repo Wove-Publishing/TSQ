@@ -1,0 +1,78 @@
+---
+interface Props {
+  source: string;
+  alignment?: 'left' | 'center';
+}
+
+const { source, alignment = 'left' } = Astro.props;
+// Keep authorial lineation, blank lines, Unicode em-space indentation and
+// internal spaces. Strip only Markdown's trailing hard-break spaces.
+const lines = source
+  .replace(/\r\n/g, '\n')
+  .trimEnd()
+  .split('\n')
+  .map(line => line.replace(/[ \t]+$/, ''));
+---
+
+<div
+  class:list={['manuscript-poem', { 'manuscript-center': alignment === 'center' }]}
+  role="region"
+  aria-label="Poem text in original layout"
+  tabindex="0"
+>
+  <div class="manuscript-lines">
+    {lines.map(line => {
+      // Preserve a manuscript's italic dedication without showing Markdown
+      // markers. The author's indentation remains part of the text.
+      const italic = /^(\u2003*)\*([^*\n]+)\*$/.exec(line);
+      return <span class="manuscript-line">{italic ? <>{italic[1]}<em>{italic[2]}</em></> : line}</span>;
+    })}
+  </div>
+</div>
+
+<style is:global>
+  .gh-content > .manuscript-poem {
+    grid-column: wide;
+    width: 100%;
+    max-width: 760px;
+    min-width: 0;
+    justify-self: center;
+    overflow-x: auto;
+    font-family: "Times New Roman", "Liberation Serif", Georgia, serif;
+    font-size: clamp(16px, 2.4vw, 20px);
+    line-height: 1.15;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+
+  .manuscript-poem .manuscript-lines {
+    width: max-content;
+    min-width: 100%;
+    text-align: left;
+  }
+
+  .manuscript-poem.manuscript-center .manuscript-lines {
+    text-align: center;
+  }
+
+  .manuscript-poem .manuscript-line {
+    display: block;
+    white-space: pre;
+    min-height: 1.15em;
+    margin: 0;
+  }
+
+  .manuscript-poem:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  @media print {
+    .gh-content > .manuscript-poem {
+      max-width: none;
+      overflow: visible;
+      font-size: 11pt;
+    }
+  }
+</style>

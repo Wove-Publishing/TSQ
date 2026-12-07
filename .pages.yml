@@ -94,6 +94,22 @@ content:
             - name: interview
               label: Interview
 
+      - name: poetry_manuscript
+        label: Preserve manuscript poetry layout
+        type: boolean
+        default: false
+        description: Poetry only. Preserve every line and indentation; narrow screens scroll horizontally rather than reflowing the poem. Use Markdown source mode for spacing and em spaces.
+
+      - name: poetry_alignment
+        label: Poetry alignment
+        type: select
+        options:
+          values:
+            - name: left
+              label: Left
+            - name: center
+              label: Centred
+
       - name: original_language
         label: Original language
         type: select

@@ -12,9 +12,11 @@ draft: false
 previously_published: false
 first_publication_date: 2026-12-02
 compilation_eligible: true
+poetry_alignment: left
+poetry_manuscript: true
 issue: spring-2027
 ---
-      *for Vilhelm Moberg*
+*      for Vilhelm Moberg*
 
    King Erik XIII on his march home to Copenhagen  
 sets fire to castles along the eastern coast of Sweden.  Pillages  

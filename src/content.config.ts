@@ -17,6 +17,8 @@ const work = defineCollection({
     is_translation: z.boolean().default(false),
     // Optional author-specified visual alignment for verse on the website.
     poetry_alignment: z.enum(['left', 'center']).optional(),
+    // Opt in for poems whose exact manuscript lineation must not reflow.
+    poetry_manuscript: z.boolean().default(false),
     language_detail: z.string().optional(),
     english_title: z.string().optional(),
     english_summary: z.string().optional(),
