@@ -8,12 +8,14 @@ venue: "Oulu Art Museum, Kasarmintie 9"
 start_date: "2026-10-30"
 end_date: "2027-03-28"
 summary: "Oulu Art Museum brings together contemporary works by Teija and Pekka Isorättyä, Jesse Jones, Ida Koitila, Daniel Nagy and Fanny Varjo. Historical imagery and present-day technology collide in an exhibition about unstable timelines and the ways people understand their own moment."
-schedule_note: "Closed Mondays, 6 and 24–27 December. Through 23 Dec: Tue–Thu 09:00–18:00, Fri 11:00–19:00, weekends 11:00–18:00, except 1 Dec 09:00–17:00 and 4 Dec 11:00–17:00. 29–30 Dec 11:00–18:00; 31 Dec 11:00–16:00. Check 2027 hours."
+schedule_note: "Closed Mondays. Through 22 Dec: Tue–Thu 09:00–18:00, Fri 11:00–19:00, weekends 11:00–18:00. 23 Dec 09:00–16:00; 24–27 Dec closed; 29–30 Dec 11:00–18:00; 31 Dec–1 Jan closed. Check remaining 2027 hours."
 official_url: "https://ouluntaidemuseo.fi/nayttely/ajasta-irrallaan/"
-last_verified: "2026-11-30"
+last_verified: "2026-12-07"
 draft: false
 cancelled: false
 ---
 Oulu Art Museum's dedicated Ajasta irrallaan exhibition page checked 2026-11-23: 30 Oct 2026–28 Mar 2027, Kasarmintie 9. Winter opening days and Dec 2026 closures checked at https://ouluntaidemuseo.fi/aukioloajat-ja-paasymaksut/ ; year 2027 visitor-hour exceptions not yet confirmed.
 
 2026-11-30: Dates and updated December hours confirmed at exhibition page and https://ouluntaidemuseo.fi/aukioloajat-ja-paasymaksut/ . 2027 exceptions not yet published.
+
+2026-12-07: Exhibition dates and revised December hours checked at the official event page and https://ouluntaidemuseo.fi/aukioloajat-ja-paasymaksut/ . 23 December closes at 16:00; 31 December and 1 January are now listed closed. Other 2027 exceptions remain unconfirmed.
