@@ -132,6 +132,8 @@ content:
               label: Kven
             - name: en
               label: English
+            - name: tr
+              label: Turkish
             - name: other
               label: Other Nordic language
 
@@ -178,6 +180,8 @@ content:
               label: Kven
             - name: en
               label: English
+            - name: tr
+              label: Turkish
             - name: other
               label: Other Nordic language
 

@@ -16,6 +16,7 @@ export const originalLanguages = [
   { id: 'fit', label: 'Meänkieli', group: 'other', htmlLang: 'fit' },
   { id: 'fkv', label: 'Kven', group: 'other', htmlLang: 'fkv' },
   { id: 'en', label: 'English', group: 'english', htmlLang: 'en' },
+  { id: 'tr', label: 'Turkish', group: 'turkish', htmlLang: 'tr' },
   { id: 'other', label: 'Other Nordic language', group: 'other', htmlLang: '' },
 ] as const;
 
@@ -30,6 +31,7 @@ export const languageGroups = [
   { id: 'sami', label: 'Sámi languages', description: 'Work in Northern, Lule, Southern, Inari, Skolt and other Sámi languages, each identified individually.' },
   { id: 'other', label: 'Other Nordic languages', description: 'Literature in Meänkieli, Kven and other languages of the Nordic region.' },
   { id: 'english', label: 'English', description: 'Writing available to read in English, including original work and translations.' },
+  { id: 'turkish', label: 'Turkish', description: 'Literature originally written in Turkish.' },
 ] as const;
 
 export const languageFilters = [
