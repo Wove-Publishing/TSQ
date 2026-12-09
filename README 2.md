@@ -9,7 +9,7 @@ This repository is the online-only TSQ site. It is designed for Astro, GitHub, C
 3. Open the repository in Pages CMS. The included `.pages.yml` exposes:
    - Published work
    - Contributors
-   - Issues / seasonal collections
+   - Issues / quarterly, month-named collections
 4. Create the contributor profile first.
 5. Create the work entry, select that contributor, choose the genre/category, add the body and publication metadata, then save.
 6. Pages CMS commits the Markdown file to GitHub.
@@ -63,7 +63,7 @@ npm run build
 
 - `src/content/work/` — poems, fiction, essays, translations, art, photography, interviews
 - `src/content/contributors/` — contributor profiles
-- `src/content/issues/` — seasonal online collections
+- `src/content/issues/` — quarterly online issues named by month
 - `.pages.yml` — Pages CMS editor configuration
 - `public/media/` — media uploaded through Pages CMS
 - `public/assets/` — TSQ brand assets, CSS, JS
