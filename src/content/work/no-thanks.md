@@ -10,7 +10,7 @@ draft: false
 previously_published: false
 first_publication_date: 2026-10-21
 compilation_eligible: true
-issue: spring-2027
+issue: january-2027
 is_translation: false
 ---
 When Maj-Lis made a little visit to Johanssons, they smiled and asked if she would like some coffee. 

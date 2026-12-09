@@ -84,7 +84,7 @@ const issues = defineCollection({
   schema: z.object({
     title: z.string(),
     slug: z.string(),
-    season: z.string(),
+    month: z.enum(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']),
     year: z.number(),
     description: z.string(),
     cover: z.string().optional(),

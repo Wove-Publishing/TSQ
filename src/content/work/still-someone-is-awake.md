@@ -11,6 +11,6 @@ draft: false
 previously_published: false
 first_publication_date: 2026-10-08
 compilation_eligible: true
-issue: spring-2027
+issue: january-2027
 ---
 A white cup sits at the edge of a dark tabletop, overlooking a row of black buildings punctuated by illuminated windows. A radiator fills the foreground, while broad patches of white and grey divide the composition. The rough, scratched textures and sharp contrasts give the familiar domestic scene a worn, almost dreamlike quality, blurring the boundary between the room and the city beyond.

@@ -304,7 +304,7 @@ content:
         description: Record who approved the exception, when, and its scope. This note is not displayed on the public website.
 
       - name: issue
-        label: Issue / seasonal compilation
+        label: Issue / quarterly compilation
         type: reference
         options:
           collection: issues
@@ -486,7 +486,7 @@ content:
     view:
       fields:
         - title
-        - season
+        - month
         - year
         - published
         - publish_date
@@ -496,7 +496,7 @@ content:
         - publish_date
       search:
         - title
-        - season
+        - month
       default:
         sort: year
         order: desc
@@ -512,16 +512,24 @@ content:
         required: true
         pattern: "^[a-z0-9-]+$"
 
-      - name: season
-        label: Season
+      - name: month
+        label: Month
         type: select
         required: true
         options:
           values:
-            - Spring
-            - Summer
-            - Autumn
-            - Winter
+            - January
+            - February
+            - March
+            - April
+            - May
+            - June
+            - July
+            - August
+            - September
+            - October
+            - November
+            - December
 
       - name: year
         label: Year

@@ -13,7 +13,7 @@ featured: true
 draft: false
 previously_published: false
 compilation_eligible: true
-issue: spring-2027
+issue: january-2027
 publication_language: en
 ---
 *[Read the original](https://www.thescandinavianquarterly.com/work/et-sted-pa-jorden/)* 

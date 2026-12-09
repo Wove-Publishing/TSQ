@@ -10,7 +10,7 @@ featured: false
 draft: false
 previously_published: false
 compilation_eligible: true
-issue: spring-2027
+issue: january-2027
 ---
 When I was born, I was given the name of Hel.
 

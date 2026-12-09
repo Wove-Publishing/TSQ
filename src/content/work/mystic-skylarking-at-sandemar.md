@@ -14,7 +14,7 @@ first_publication_date: 2026-12-02
 compilation_eligible: true
 poetry_alignment: center
 poetry_manuscript: true
-issue: spring-2027
+issue: january-2027
 ---
 Narrow, grey-green leaves roll inward  
 as if contemplating frilled petals,  

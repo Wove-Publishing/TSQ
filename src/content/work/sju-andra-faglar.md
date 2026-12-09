@@ -10,7 +10,7 @@ featured: true
 draft: false
 previously_published: false
 compilation_eligible: true
-issue: spring-2027
+issue: january-2027
 ---
 Den morgon jag läser att träden  
 kan skicka kol till varandra under jorden  

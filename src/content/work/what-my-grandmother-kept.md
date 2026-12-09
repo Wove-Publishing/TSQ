@@ -14,8 +14,8 @@ previously_published: false
 first_publication_date: 2026-12-01
 compilation_eligible: true
 nordic_eligibility_exception: true
-eligibility_exception_note: "Accepted by TSQ for the website and Spring 2027 issue on 21 November 2026; author confirmed original unpublished work and granted publication permission on the same date."
-issue: spring-2027
+eligibility_exception_note: "Accepted by TSQ for the website and January 2027 issue on 21 November 2026; author confirmed original unpublished work and granted publication permission on the same date."
+issue: january-2027
 ---
 My grandmother kept everything in biscuit tins.
 

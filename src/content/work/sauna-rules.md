@@ -12,6 +12,6 @@ draft: false
 previously_published: false
 first_publication_date: 2026-10-30
 compilation_eligible: true
-issue: spring-2027
+issue: january-2027
 ---
 Sauna Rules is a humorous take on the Finnish Sauna culture mixed in with some Finnish legend stories on the topic.

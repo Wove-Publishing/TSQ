@@ -13,7 +13,7 @@ excerpt: "Om oversettelse, språklig ulydighet og retten til å fortelle et sted
 previously_published: false
 first_publication_date: "2026-12-07"
 compilation_eligible: true
-issue: "spring-2027"
+issue: january-2027
 ---
 *Om oversettelse, språklig ulydighet og retten til å fortelle et sted*
 

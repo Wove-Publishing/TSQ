@@ -12,7 +12,7 @@ draft: false
 previously_published: false
 first_publication_date: "2026-12-07"
 compilation_eligible: true
-issue: "spring-2027"
+issue: january-2027
 # Author confirmed an unpublished bound MFA thesis copy and personal Instagram only; TSQ allows social-media appearances for issue eligibility.
 ---
 (In response to the photographic work [*A Certain History I-VI*](https://kokoelma.kansallisgalleria.fi/en/object/583836) (1993), by Raakel Kuukka, Kiasma, Helsinki)

@@ -12,7 +12,7 @@ draft: false
 previously_published: false
 first_publication_date: "2026-12-07"
 compilation_eligible: true
-issue: "spring-2027"
+issue: january-2027
 # Author confirmed an unpublished bound MFA thesis copy; no formal prior publication.
 ---
 I don't think M  

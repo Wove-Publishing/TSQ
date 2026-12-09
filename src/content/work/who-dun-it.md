@@ -9,7 +9,7 @@ featured: true
 draft: false
 previously_published: false
 compilation_eligible: true
-issue: spring-2027
+issue: january-2027
 ---
 I think anti psychotics ruined my life  
 or was it the psychosis?  

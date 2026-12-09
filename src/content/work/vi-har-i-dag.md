@@ -57,8 +57,8 @@ draft: false
 previously_published: false
 compilation_eligible: true
 nordic_eligibility_exception: true
-eligibility_exception_note: "Publisher approved for Spring 2027 on 23 November 2026; the author previously lived and taught in Sweden, and wrote the Swedish original for his father-in-law."
-issue: spring-2027
+eligibility_exception_note: "Publisher approved for January 2027 on 23 November 2026; the author previously lived and taught in Sweden, and wrote the Swedish original for his father-in-law."
+issue: january-2027
 ---
 *För Sven*
 

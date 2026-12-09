@@ -13,7 +13,7 @@ draft: false
 previously_published: false
 first_publication_date: 2026-10-20
 compilation_eligible: true
-issue: spring-2027
+issue: january-2027
 ---
 There is a special institution in Swedish apartment buildings called the *tvättstuga*, which is a communal laundry room that has likely caused more arguments between otherwise civilised neighbours than any political disagreement. Residents book a time, wash their clothes, clean the machines and leave before the next person's appointment. The rules are usually displayed on a wall, sometimes accompanied by handwritten additions from residents who have become irritated enough to take matters into their own hands. Someone has failed to remove lint from the dryer, or someone else has used the washing machine outside their allotted hours. Occasionally, a note appears in a rather uncompromising language for the Swedish society.
 
