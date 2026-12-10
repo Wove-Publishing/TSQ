@@ -21,7 +21,7 @@ const heading = month === 'all' ? 'Upcoming events' : months.find(option => opti
 <BaseLayout title="The Nordic Calendar" description="Literature, arts and cultural traditions across the Nordic region. Browse TSQ's selected events by month, country and category.">
   <article class="standard-page nordic-calendar">
     <header class="page-heading wrap">
-      <p class="eyebrow">What's on</p>
+      
       <h1>The Nordic Calendar</h1>
       <p class="standfirst">Literature, arts and cultural traditions across the Nordic region.</p>
     </header>
@@ -70,7 +70,7 @@ const heading = month === 'all' ? 'Upcoming events' : months.find(option => opti
   </article>
 </BaseLayout>
 <style>
-  .nordic-calendar .standfirst { margin-inline: auto; }
+  .nordic-calendar .standfirst { margin-inline: 0; }
   .calendar-body { max-width: 1060px; }
   .calendar-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 18px; margin: 8px 0 50px; }
   .calendar-filters > div { flex: 1 1 180px; min-width: 0; }
