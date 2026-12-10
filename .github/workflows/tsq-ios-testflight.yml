@@ -1,0 +1,54 @@
+name: TSQ iOS TestFlight
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tsq-ios-testflight
+  cancel-in-progress: false
+jobs:
+  testflight:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Check TestFlight setup
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          TSQ_ASC_APP_ID: ${{ vars.TSQ_ASC_APP_ID }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const app = JSON.parse(fs.readFileSync('app.json','utf8')).expo;
+          const eas = JSON.parse(fs.readFileSync('eas.json','utf8'));
+          if (app.ios.bundleIdentifier !== 'com.wovepublishing.tsq') throw Error('Unexpected iOS bundle identifier');
+          if (!app.extra?.eas?.projectId) throw Error('Link the dedicated TSQ Expo project with eas init and commit app.json first.');
+          if (!process.env.EXPO_TOKEN) throw Error('Configure the repository EXPO_TOKEN secret.');
+          const ascAppId = process.env.TSQ_ASC_APP_ID || eas.submit.testflight.ios.ascAppId;
+          if (!/^\d+$/.test(ascAppId || '')) throw Error('Set TSQ_ASC_APP_ID to the numeric Apple ID of the TSQ App Store Connect record.');
+          eas.submit.testflight.ios.ascAppId = ascAppId;
+          fs.writeFileSync('eas.json', JSON.stringify(eas,null,2)+'\n');
+          NODE
+      - name: Install dependencies and prepare assets
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+          npx expo install --check
+      - name: Test and export iOS JavaScript bundle
+        run: |
+          npm test
+          npx expo export --platform ios
+      - name: Build and queue TestFlight submission
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          CI: 'true'
+        run: npx --yes eas-cli@latest build --platform ios --profile testflight --non-interactive --auto-submit-with-profile testflight
+      - name: Submission status
+        run: echo "Check the EAS submission result and App Store Connect processing status before inviting testers. No public App Store release is triggered." >> "$GITHUB_STEP_SUMMARY"

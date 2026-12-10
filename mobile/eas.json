@@ -6,6 +6,22 @@
         "buildType": "apk"
       }
     },
-    "production": {}
+    "production": {},
+    "testflight": {
+      "distribution": "store",
+      "ios": {
+        "image": "sdk-54",
+        "autoIncrement": true
+      },
+      "credentialsSource": "remote"
+    }
+  },
+  "cli": {
+    "appVersionSource": "remote"
+  },
+  "submit": {
+    "testflight": {
+      "ios": {}
+    }
   }
 }
