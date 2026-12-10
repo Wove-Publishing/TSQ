@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "The Scandinavian Quarterly",
-    "slug": "tsq",
+    "slug": "the-scandinavian-quarterly",
     "version": "2.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
@@ -19,13 +19,17 @@
       "versionCode": 2
     },
     "extra": {
-      "feedUrl": "https://www.thescandinavianquarterly.com/api/mobile.json"
+      "feedUrl": "https://www.thescandinavianquarterly.com/api/mobile.json",
+      "eas": {
+        "projectId": "93883aa3-27fd-45e9-be8b-94d4d238aa3d"
+      }
     },
     "icon": "./assets/icon.png",
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
       "backgroundColor": "#f5f1e7"
-    }
+    },
+    "owner": "wove-publishing-ab"
   }
 }
