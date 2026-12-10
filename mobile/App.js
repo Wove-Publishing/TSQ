@@ -1,53 +1,134 @@
-import React,{useEffect,useState} from 'react';
-import {View,Text,StyleSheet,ScrollView,Pressable,Image,Modal,TextInput,Linking,RefreshControl,StatusBar,useColorScheme} from 'react-native';
+import React,{useEffect,useMemo,useRef,useState} from 'react';
+import {ActivityIndicator,Image,Linking,Modal,Pressable,RefreshControl,ScrollView,StatusBar,StyleSheet,Text,View} from 'react-native';
 import {SafeAreaProvider,SafeAreaView} from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as FS from 'expo-file-system/legacy';
 import Markdown from 'react-native-markdown-display';
-import {authorId,displayAuthor,worksByAuthor,matchesQuery} from './author-search';
-
+import MarkdownIt from 'markdown-it';
+import {SvgUri} from 'react-native-svg';
+import {displayAuthor} from './author-search';
+import {chooseRandom,randomPool,issueWorks} from './issue-content';
+import IssueReader from './IssueReader';
 const FEED='https://www.thescandinavianquarterly.com/api/mobile.json';
 const EMPTY={work:[],issues:[],authors:[],books:[]};
-const CATS={poetry:'Poetry',fiction:'Fiction',essay:'Essays',criticism:'Criticism',translation:'Translation',art:'Art',photography:'Photography',interview:'Interviews'};
-const LANG={sv:'Swedish',nb:'Norwegian Bokmål',nn:'Norwegian Nynorsk',da:'Danish',fi:'Finnish',is:'Icelandic',fo:'Faroese',sme:'Northern Sámi',smj:'Lule Sámi',sma:'Southern Sámi',smn:'Inari Sámi',sms:'Skolt Sámi',kl:'Greenlandic',fit:'Meänkieli',fkv:'Kven',en:'English',other:'Other',unknown:'Not specified'};
-const language=w=>w.language==='other'&&w.languageDetail?w.languageDetail:LANG[w.language||'unknown']||w.language;
+const FEED_FILE=FS.documentDirectory+'tsq-feed-v2.json';
+const SAVED_KEY='tsq-saved-v1';
+const CATS={poetry:'Poetry',fiction:'Fiction',essay:'Essay',criticism:'Criticism',translation:'Translation',art:'Art',photography:'Photography',interview:'Interview'};
+const LANG={sv:'Swedish',nb:'Norwegian Bokmål',nn:'Norwegian Nynorsk',da:'Danish',fi:'Finnish',is:'Icelandic',fo:'Faroese',sme:'Northern Sámi',smj:'Lule Sámi',sma:'Southern Sámi',smn:'Inari Sámi',sms:'Skolt Sámi',kl:'Greenlandic',fit:'Meänkieli',fkv:'Kven',en:'English',tr:'Turkish',other:'Other'};
+const colors={paper:'#f7f5ee',ink:'#252c26',muted:'#666d61',line:'#d8d9cf',accent:'#38553e',panel:'#e8e9df',shelf:'#8e8976'};
+const darkColors={paper:'#20231f',ink:'#eeeae0',muted:'#b0b5a7',line:'#484c43',accent:'#b1c9a9',panel:'#30362e',shelf:'#736e5f'};
+const verseParser=new MarkdownIt({breaks:true,html:false,typographer:false});
+const proseParser=new MarkdownIt({breaks:false,html:false,typographer:false});
+const labelLanguage=w=>w.language==='other'&&w.languageDetail?w.languageDetail:LANG[w.language]||'';
 const keyOf=(type,id)=>type+':'+id;
 const openURL=url=>{if(typeof url==='string'&&/^https:\/\//i.test(url))Linking.openURL(url).catch(()=>{});};
+function normalizeFeed(value){
+  if(value?.version!==1||!Array.isArray(value.work)||!Array.isArray(value.issues))throw Error('Invalid feed');
+  return {...EMPTY,...value,authors:Array.isArray(value.authors)?value.authors:[],books:Array.isArray(value.books)?value.books:[]};
+}
+function Action({label,onPress,s,primary=false,disabled=false}){
+  return <Pressable accessibilityRole="button" disabled={disabled} onPress={onPress} style={[s.action,primary&&s.primary,disabled&&{opacity:.4}]}><Text style={primary?s.primaryText:s.actionText}>{label}</Text></Pressable>;
+}
+function Mark({active,onPress,s}){
+  return <Pressable accessibilityRole="button" accessibilityLabel={active?'Remove from library':'Save to library'} accessibilityState={{selected:active}} hitSlop={8} onPress={onPress} style={s.mark}><Text style={s.markText}>{active?'✓ Saved':'＋ Save'}</Text></Pressable>;
+}
+function Cover({item,s}){
+  const [failed,setFailed]=useState(false);
+  useEffect(()=>setFailed(false),[item.cover]);
+  const svg=/\.svg(?:[?#]|$)/i.test(item.cover||'');
+  return <View style={s.cover}>
+    {item.cover&&!failed?(svg?<SvgUri uri={item.cover} width="100%" height="100%" onError={()=>setFailed(true)}/>:<Image accessibilityLabel={item.title+' cover'} source={{uri:item.cover}} resizeMode="contain" style={StyleSheet.absoluteFill} onError={()=>setFailed(true)}/>):
+    <View style={s.coverPlaceholder}><Text style={s.coverMast}>THE SCANDINAVIAN QUARTERLY</Text><Text style={s.coverTitle}>{item.title}</Text></View>}
+  </View>;
+}
+function WorkText({work,authors,s,p,font=18,translated=false,onTranslation}){
+  if(!work)return null;
+  const poetry=work.category==='poetry', center=poetry&&work.poetryAlignment==='center';
+  const content=translated?work.translation:work.body;
+  return <View>
+    <Text style={s.kicker}>{[CATS[work.category]||work.category,labelLanguage(work)].filter(Boolean).join(' · ')}</Text>
+    <Text style={s.workTitle}>{translated?(work.englishTitle||work.title):work.title}</Text>
+    <Text style={s.byline}>{displayAuthor(work,authors)}</Text>
+    {work.translation&&<View style={s.inlineActions}><Action s={s} label={translated?'Read original':'English translation'} onPress={onTranslation}/></View>}
+    {translated&&work.translator?<Text style={s.meta}>Translated by {work.translator}</Text>:null}
+    {work.image&&<Image accessibilityLabel={work.imageAlt||work.title} source={{uri:work.image}} style={s.art} resizeMode="contain"/>}
+    <Markdown markdownit={poetry?verseParser:proseParser} style={{body:{fontSize:font,lineHeight:Math.round(font*1.6),fontFamily:'serif',color:p.ink,textAlign:center?'center':'left'},paragraph:{marginTop:0,marginBottom:poetry?10:17},link:{color:p.accent},heading2:{fontSize:font+4,color:p.ink}}} onLinkPress={u=>{openURL(u);return false;}}>{content||''}</Markdown>
+    {!translated&&work.englishSummary?<View style={s.summary}><Text style={s.kicker}>About this work</Text><Text style={s.body}>{work.englishSummary}</Text></View>:null}
+  </View>;
+}
 function Main(){
- const [data,setData]=useState(EMPTY),[tab,setTab]=useState('Home'),[cat,setCat]=useState('all'),[lang,setLang]=useState('all'),[saved,setSaved]=useState([]),[ready,setReady]=useState(false),[loading,setLoading]=useState(true),[error,setError]=useState(''),[menu,setMenu]=useState(null),[detail,setDetail]=useState(null),[query,setQuery]=useState(''),[translated,setTranslated]=useState(false),[font,setFont]=useState(18),[dark,setDark]=useState(false);
- const palette=dark?{bg:'#20231f',ink:'#eeeae0',muted:'#b0b5a7',line:'#484c43',accent:'#aabfa5',panel:'#30362e'}:{bg:'#f7f5ee',ink:'#252c26',muted:'#666d61',line:'#d7d9cd',accent:'#38553e',panel:'#e8e9df'};
- const s=styles(palette);
- async function refresh(){setLoading(true);try{const response=await fetch(FEED);if(!response.ok)throw Error('Feed unavailable');const next=await response.json();if(next.version!==1||!Array.isArray(next.work)||!Array.isArray(next.issues))throw Error('Invalid feed');const normalized={...EMPTY,...next};setData(normalized);await AsyncStorage.setItem('tsq-feed-v1',JSON.stringify(normalized));setError('');}catch(e){setError('Unable to refresh. Saved content remains available.');}finally{setLoading(false);}}
- useEffect(()=>{(async()=>{try{const [cache,marks]=await Promise.all([AsyncStorage.getItem('tsq-feed-v1'),AsyncStorage.getItem('tsq-saved-v1')]);if(cache)setData({...EMPTY,...JSON.parse(cache)});if(marks)setSaved(JSON.parse(marks));}catch{}finally{setReady(true);refresh();}})();},[]);
- useEffect(()=>{if(ready)AsyncStorage.setItem('tsq-saved-v1',JSON.stringify(saved)).catch(()=>{});},[saved,ready]);
- const toggle=(type,item)=>setSaved(old=>old.some(x=>x.key===keyOf(type,item.id))?old.filter(x=>x.key!==keyOf(type,item.id)):[...old,{key:keyOf(type,item.id),type,item}]);
+ const [data,setData]=useState(EMPTY),[tab,setTab]=useState('Random'),[saved,setSaved]=useState([]),[ready,setReady]=useState(false),[loading,setLoading]=useState(true),[error,setError]=useState(''),[randomId,setRandomId]=useState(null),[detail,setDetail]=useState(null),[translated,setTranslated]=useState(false),[font,setFont]=useState(18),[dark,setDark]=useState(false);
+ const mounted=useRef(true);
+ const p=dark?darkColors:colors,s=useMemo(()=>styles(p),[p]);
+ const refresh=async()=>{
+   setLoading(true);
+   try{
+     const response=await fetch(FEED);
+     if(!response.ok)throw Error('Feed unavailable');
+     const next=normalizeFeed(await response.json());
+     if(mounted.current){setData(next);setError('');}
+     await FS.writeAsStringAsync(FEED_FILE,JSON.stringify(next)).catch(()=>{});
+   }catch(e){if(mounted.current)setError('Could not refresh. Your saved reading is still available.');}
+   finally{if(mounted.current)setLoading(false);}
+ };
+ useEffect(()=>{
+   mounted.current=true;
+   (async()=>{
+     try{
+       let cache=null;
+       try{cache=await FS.readAsStringAsync(FEED_FILE);}catch{try{cache=await AsyncStorage.getItem('tsq-feed-v1');}catch{}}
+       if(cache&&mounted.current){try{setData(normalizeFeed(JSON.parse(cache)));}catch{}}
+       const marks=await AsyncStorage.getItem(SAVED_KEY);
+       if(marks&&mounted.current){const parsed=JSON.parse(marks);if(Array.isArray(parsed))setSaved(parsed.filter(x=>x?.key&&x?.item));}
+     }catch{}
+     finally{if(mounted.current){setReady(true);refresh();}}
+   })();
+   return ()=>{mounted.current=false;};
+ },[]);
+ useEffect(()=>{if(ready)AsyncStorage.setItem(SAVED_KEY,JSON.stringify(saved)).catch(()=>{});},[saved,ready]);
+ const pool=useMemo(()=>randomPool(data.work),[data.work]);
+ const randomWork=pool.find(w=>w.id===randomId);
+ useEffect(()=>{if(!randomWork&&pool.length){setRandomId(chooseRandom(pool,randomId)?.id??null);setTranslated(false);}},[pool,randomWork,randomId]);
+ const nextWork=()=>{setRandomId(chooseRandom(pool,randomId)?.id??null);setTranslated(false);};
  const marked=(type,item)=>saved.some(x=>x.key===keyOf(type,item.id));
- const show=(type,item)=>{setTranslated(false);setDetail(prev=>({type,item,parent:prev}));};
- const closeDetail=()=>{setTranslated(false);setDetail(prev=>prev?.parent??null);};
- const scoped=data.work.filter(w=>cat==='all'||w.category===cat);
- const languages=[...new Set(scoped.map(language))].sort();
- const filtered=scoped.filter(w=>lang==='all'||language(w)===lang);
- const current=data.issues[0];
- const button=(label,onPress)=> <Pressable accessibilityRole="button" onPress={onPress} style={s.button}><Text style={s.buttonText}>{label}</Text></Pressable>;
- const mark=(type,item)=><Pressable accessibilityRole="button" accessibilityLabel={marked(type,item)?'Remove bookmark':'Save bookmark'} onPress={()=>toggle(type,item)} hitSlop={10}><Text style={s.mark}>{marked(type,item)?'★':'☆'}</Text></Pressable>;
- const workRow=w=><View key={w.id} style={s.row}><Pressable style={{flex:1}} onPress={()=>show('work',w)}><Text style={s.meta}>{CATS[w.category]||w.category} · {language(w)}</Text><Text style={s.heading}>{w.title}</Text><Text style={s.meta}>{displayAuthor(w,data.authors)}</Text>{w.excerpt?<Text numberOfLines={2} style={s.body}>{w.excerpt}</Text>:null}</Pressable>{mark('work',w)}</View>;
- const issueRow=i=><View key={i.id} style={s.row}><Pressable style={{flex:1}} onPress={()=>show('issue',i)}>{i.cover?<Image source={{uri:i.cover}} style={s.cover} resizeMode="contain"/>:null}<Text style={s.meta}>{i.published?'Online issue':'Forthcoming issue'}</Text><Text style={s.heading}>{i.title}</Text><Text style={s.body}>{i.description}</Text></Pressable>{mark('issue',i)}</View>;
- const bookRow=b=><View key={b.id} style={s.row}><Pressable style={{flex:1}} onPress={()=>show('book',b)}>{b.cover?<Image source={{uri:b.cover}} style={s.cover} resizeMode="contain"/>:null}<Text style={s.heading}>{b.title}</Text><Text style={s.meta}>{b.author||b.category||''}</Text></Pressable>{mark('book',b)}</View>;
- const dropdown=(label,options,onChoose)=> <Pressable accessibilityRole="button" onPress={()=>setMenu({options,onChoose})} style={s.filter}><Text style={s.body}>{label}</Text><Text style={s.body}>⌄</Text></Pressable>;
- const search=query.trim();
- const matches=search?data.work.filter(w=>matchesQuery(search,[w.title,w.author,displayAuthor(w,data.authors),w.excerpt,CATS[w.category],language(w)])):[];
- const authorMatches=search?data.authors.filter(a=>matchesQuery(search,[a.name,authorId(a)])):[];
- const authorRow=a=>{const works=worksByAuthor(a,data.work,data.authors);return <Pressable key={authorId(a)||a.name} accessibilityRole="button" onPress={()=>show('author',a)} style={s.row}>{a.portrait?<Image source={{uri:a.portrait}} style={{width:56,height:56,borderRadius:28}}/>:null}<View style={{flex:1}}><Text style={s.heading}>{a.name}</Text><Text style={s.meta}>{works.length} published {works.length===1?'piece':'pieces'}</Text></View></Pressable>;};
- return <SafeAreaView style={s.root}><StatusBar barStyle={dark?'light-content':'dark-content'}/><View style={s.mast}><Text style={s.mastSmall}>THE SCANDINAVIAN</Text><Text style={s.mastTitle}>QUARTERLY</Text></View>
- <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.content} refreshControl={<RefreshControl refreshing={loading} onRefresh={refresh}/>}>
- {error?<Text style={s.meta}>{error}</Text>:null}
- {tab==='Home'&&<>{current&&<><Text style={s.meta}>CURRENT ISSUE</Text>{issueRow(current)}</>}<Text style={s.title}>Latest</Text>{dropdown(cat==='all'?'All literature':CATS[cat], [['all','All literature'],...Object.entries(CATS)],v=>{setCat(v);setLang('all');})}{dropdown(lang==='all'?'All languages':lang,[['all','All languages'],...languages.map(l=>[l,l])],setLang)}{filtered.map(workRow)}{!filtered.length&&!loading&&<Text style={s.body}>No matching literature yet.</Text>}</>}
- {tab==='Explore'&&<><Text style={s.title}>Explore</Text><TextInput accessibilityLabel="Search literature" placeholder="Search literature and authors" placeholderTextColor={palette.muted} value={query} onChangeText={setQuery} style={s.filter}/>{search?<>{authorMatches.length>0&&<><Text style={s.heading}>Contributors</Text>{authorMatches.map(authorRow)}</>}{matches.length>0&&<><Text style={s.heading}>Literature</Text>{matches.map(workRow)}</>}{!authorMatches.length&&!matches.length&&<Text style={s.body}>No results found. Try a contributor name or title.</Text>}</>:<><Text style={s.heading}>Discover literature</Text><View style={s.tiles}>{Object.entries(CATS).map(([k,v])=><Pressable key={k} style={s.tile} onPress={()=>{setCat(k);setLang('all');setTab('Home');}}><Text style={s.body}>{v}</Text></Pressable>)}</View><Text style={s.title}>Books</Text>{data.books.length?data.books.map(bookRow):<Text style={s.body}>Chapbooks, anthologies and special collections will appear here as they are released.</Text>}<Text style={s.heading}>Contributors</Text>{data.authors.map(authorRow)}</>}</>}
- {tab==='Issues'&&<><Text style={s.title}>Issues</Text>{data.issues.map(issueRow)}{!data.issues.length&&!loading&&<Text style={s.body}>No issues available yet.</Text>}</>}
- {tab==='Saved'&&<><Text style={s.title}>Saved</Text><Text style={s.meta}>Your personal reading collection</Text>{saved.map(x=>x.type==='work'?workRow(x.item):x.type==='issue'?issueRow(x.item):bookRow(x.item))}{!saved.length&&<Text style={s.body}>Save literature, issues and books to find them here.</Text>}</>}
- </ScrollView><View style={s.nav}>{['Home','Explore','Issues','Saved'].map((t,i)=><Pressable accessibilityRole="tab" accessibilityState={{selected:tab===t}} key={t} onPress={()=>setTab(t)} style={s.navItem}><Text style={[s.navIcon,tab===t&&{color:palette.accent}]}>{['⌂','◇','▤','☆'][i]}</Text><Text style={[s.meta,tab===t&&{fontWeight:'bold',color:palette.accent}]}>{t}</Text></Pressable>)}</View>
- <Modal visible={!!menu} transparent animationType="fade" onRequestClose={()=>setMenu(null)}><Pressable style={s.overlay} onPress={()=>setMenu(null)}><View style={s.sheet}><ScrollView>{menu?.options.map(([v,l])=><Pressable key={v} style={s.row} onPress={()=>{menu.onChoose(v);setMenu(null);}}><Text style={s.body}>{l}</Text></Pressable>)}</ScrollView></View></Pressable></Modal>
- <Modal visible={!!detail} animationType="slide" onRequestClose={closeDetail}><SafeAreaView style={s.root}>{detail&&<><View style={s.toolbar}>{button(detail.parent?'Back':'Close',closeDetail)}{detail.type!=='author'&&mark(detail.type,detail.item)}{button(dark?'Light':'Dark',()=>setDark(x=>!x))}</View><ScrollView contentContainerStyle={s.content}><Text style={s.title}>{detail.type==='author'?detail.item.name:detail.item.title}</Text>{detail.type==='author'&&<>{detail.item.portrait&&<Image source={{uri:detail.item.portrait}} style={{width:96,height:96,borderRadius:48}}/>}{detail.item.role&&<Text style={s.meta}>{detail.item.role}</Text>}{detail.item.bio&&<Markdown style={{body:{color:palette.ink,fontSize:15,lineHeight:23},link:{color:palette.accent}}} onLinkPress={u=>{openURL(u);return false;}}>{detail.item.bio}</Markdown>}<Text style={s.heading}>Published work</Text>{worksByAuthor(detail.item,data.work,data.authors).map(workRow)}{!worksByAuthor(detail.item,data.work,data.authors).length&&<Text style={s.body}>No published work available yet.</Text>}</>}{detail.type==='work'&&<><Text style={s.meta}>{displayAuthor(detail.item,data.authors)} · {language(detail.item)}</Text><View style={s.toolbar}>{button('A−',()=>setFont(x=>Math.max(14,x-2)))}{button('A+',()=>setFont(x=>Math.min(32,x+2)))}{detail.item.translation&&button(translated?'Original':'English',()=>setTranslated(x=>!x))}</View>{translated&&detail.item.translator?<Text style={s.meta}>Translated by {detail.item.translator}</Text>:null}{detail.item.image&&<Image accessibilityLabel={detail.item.imageAlt} source={{uri:detail.item.image}} style={s.art} resizeMode="contain"/>}<Markdown style={{body:{color:palette.ink,fontSize:font,lineHeight:font*1.6,fontFamily:'serif'},link:{color:palette.accent}}} onLinkPress={u=>{openURL(u);return false;}}>{translated?detail.item.translation:detail.item.body||''}</Markdown></>}{detail.type==='issue'&&<>{detail.item.cover&&<Image source={{uri:detail.item.cover}} style={s.cover} resizeMode="contain"/>}<Text style={s.body}>{detail.item.description}</Text><Text style={s.heading}>Contents</Text>{detail.item.published?data.work.filter(w=>w.issue===detail.item.id||w.issue===detail.item.slug||w.issue===detail.item.title).map(workRow):<Text style={s.body}>This issue is forthcoming.</Text>}{button('View issue website',()=>openURL(detail.item.url))}</>}{detail.type==='book'&&<><Text style={s.body}>{detail.item.description}</Text>{detail.item.url&&button('View book',()=>openURL(detail.item.url))}</>}</ScrollView></>}</SafeAreaView></Modal>
+ const toggle=(type,item)=>setSaved(old=>old.some(x=>x.key===keyOf(type,item.id))?old.filter(x=>x.key!==keyOf(type,item.id)):[...old,{key:keyOf(type,item.id),type,item}]);
+ const show=(type,item)=>{setTranslated(false);setDetail({type,item});};
+ const close=()=>{setTranslated(false);setDetail(null);};
+ const issueReady=i=>i.published&&(!!i.epubUrl||issueWorks(i,data.work).length>0);
+ const issueCard=i=><View key={i.id} style={s.issueCard}><Pressable accessibilityRole="button" accessibilityLabel={i.title+(i.published?', issue':', forthcoming')} onPress={()=>show('issue',i)}><Cover item={i} s={s}/><Text style={s.issueTitle}>{i.title}</Text><Text style={s.meta}>{issueReady(i)?'Read issue':i.published?'Edition pending':'Forthcoming'}</Text></Pressable></View>;
+ const libraryRows=saved.map(x=>({...x,item:(x.type==='work'?data.work:x.type==='issue'?data.issues:data.books).find(y=>y.id===x.item.id)||x.item}));
+ const mark=(type,item)=><Mark active={marked(type,item)} onPress={()=>toggle(type,item)} s={s}/>;
+ return <SafeAreaView style={s.root}><StatusBar barStyle={dark?'light-content':'dark-content'}/>
+   <View style={s.mast}><Text style={s.mastSmall}>THE SCANDINAVIAN</Text><Text style={s.mastTitle}>QUARTERLY</Text></View>
+   <ScrollView key={tab==='Random'?'random:'+randomId:tab} style={{flex:1}} contentContainerStyle={s.content} refreshControl={<RefreshControl refreshing={loading} onRefresh={refresh} tintColor={p.accent}/>}>
+     {error?<Text style={s.meta}>{error}</Text>:null}
+     {tab==='Random'&&<><Text style={s.pageTitle}>Random</Text>
+       {randomWork?<><View style={s.topActions}><Action label="Another" primary s={s} onPress={nextWork} disabled={pool.length<2}/>{mark('work',randomWork)}</View><View style={s.rule}/><WorkText work={randomWork} authors={data.authors} s={s} p={p} font={font} translated={translated} onTranslation={()=>setTranslated(x=>!x)}/><View style={s.rule}/><View style={s.topActions}><Action label="Read another" primary s={s} onPress={nextWork} disabled={pool.length<2}/>{mark('work',randomWork)}</View></>:loading?<ActivityIndicator color={p.accent}/>:<Text style={s.body}>No poems or stories are available yet.</Text>}
+     </>}
+     {tab==='Issues'&&<><Text style={s.pageTitle}>Issues</Text>
+       {data.issues.length?<View style={s.shelf}>{data.issues.map(issueCard)}</View>:loading?<ActivityIndicator color={p.accent}/>:<Text style={s.body}>Our first issue is forthcoming.</Text>}
+     </>}
+     {tab==='Library'&&<><Text style={s.pageTitle}>Library</Text>
+       {!libraryRows.length?<Text style={s.body}>Save a poem, story or issue to return to it here.</Text>:libraryRows.map(x=><View key={x.key} style={s.libraryRow}><Pressable accessibilityRole="button" onPress={()=>show(x.type,x.item)} style={s.libraryMain}>{x.type==='issue'&&<View style={s.miniCover}><Cover item={x.item} s={s}/></View>}<View style={{flex:1}}><Text style={s.kicker}>{x.type==='issue'?'Issue':x.type==='work'?CATS[x.item.category]||'Literature':'Book'}</Text><Text style={s.issueTitle}>{x.item.title}</Text>{x.type==='work'&&<Text style={s.meta}>{displayAuthor(x.item,data.authors)}</Text>}</View></Pressable><Pressable accessibilityRole="button" accessibilityLabel={'Remove '+x.item.title+' from library'} onPress={()=>toggle(x.type,x.item)} hitSlop={8}><Text style={s.remove}>×</Text></Pressable></View>)}
+     </>}
+   </ScrollView>
+   <View style={s.nav}>{[['Random','⤨'],['Issues','▤'],['Library','▱']].map(([name,symbol])=><Pressable key={name} accessibilityRole="tab" accessibilityState={{selected:tab===name}} onPress={()=>{setTab(name);setTranslated(false);}} style={s.navItem}><Text style={[s.navIcon,tab===name&&s.selected]}>{symbol}</Text><Text style={[s.navText,tab===name&&s.selected]}>{name}</Text></Pressable>)}</View>
+   <Modal visible={!!detail} animationType="slide" onRequestClose={close}>
+     <SafeAreaView style={s.root}>
+       {detail?.type==='issue'&&issueReady(detail.item)?<IssueReader key={detail.item.id} issue={detail.item} works={data.work} authors={data.authors} onClose={close} saved={marked('issue',detail.item)} onSave={()=>toggle('issue',detail.item)}/>:detail&&<>
+         <View style={s.toolbar}><Action s={s} label="Close" onPress={close}/>{mark(detail.type,detail.item)}</View>
+         <ScrollView contentContainerStyle={s.content}>
+           {detail.type==='work'?<><View style={s.inlineActions}><Action s={s} label="A−" onPress={()=>setFont(x=>Math.max(14,x-2))}/><Action s={s} label="A+" onPress={()=>setFont(x=>Math.min(32,x+2))}/><Action s={s} label={dark?'Light':'Dark'} onPress={()=>setDark(x=>!x)}/></View><WorkText work={detail.item} authors={data.authors} s={s} p={p} font={font} translated={translated} onTranslation={()=>setTranslated(x=>!x)}/></>:detail.type==='issue'?<><View style={{maxWidth:260,alignSelf:'center',width:'100%'}}><Cover item={detail.item} s={s}/></View><Text style={s.workTitle}>{detail.item.title}</Text><Text style={s.kicker}>{detail.item.published?'Edition pending':'Forthcoming issue'}</Text><Text style={s.body}>{detail.item.description}</Text><Text style={s.meta}>{detail.item.published?'The EPUB edition is not available yet. Refresh once it has been published.':'The issue will be available to read when it is released.'}</Text></>:<><Text style={s.workTitle}>{detail.item.title}</Text><Text style={s.body}>{detail.item.description}</Text>{detail.item.url&&<Action s={s} label="View book" onPress={()=>openURL(detail.item.url)}/>}</>}
+         </ScrollView>
+       </>}
+     </SafeAreaView>
+   </Modal>
  </SafeAreaView>;
 }
 export default function App(){return <SafeAreaProvider><Main/></SafeAreaProvider>;}
-const styles=p=>StyleSheet.create({root:{flex:1,backgroundColor:p.bg},mast:{padding:16,alignItems:'center',borderBottomWidth:1,borderColor:p.line},mastSmall:{fontSize:10,letterSpacing:3,color:p.ink},mastTitle:{fontSize:30,fontFamily:'serif',color:p.ink},content:{padding:20,gap:12,paddingBottom:30},title:{fontFamily:'serif',fontSize:30,color:p.ink,marginTop:12},heading:{fontFamily:'serif',fontSize:22,color:p.ink,marginVertical:5},meta:{fontSize:12,color:p.muted},body:{fontSize:15,lineHeight:23,color:p.ink},row:{flexDirection:'row',alignItems:'flex-start',gap:12,paddingVertical:15,borderBottomWidth:1,borderColor:p.line},cover:{width:'100%',height:280,backgroundColor:p.panel,marginBottom:12},art:{width:'100%',height:250},mark:{fontSize:27,color:p.accent,paddingHorizontal:4},filter:{borderWidth:1,borderColor:p.line,padding:12,borderRadius:4,flexDirection:'row',justifyContent:'space-between',color:p.ink},tiles:{flexDirection:'row',flexWrap:'wrap',gap:8},tile:{backgroundColor:p.panel,width:'48%',padding:16},nav:{flexDirection:'row',borderTopWidth:1,borderColor:p.line,paddingVertical:10},navItem:{flex:1,alignItems:'center'},navIcon:{fontSize:24,color:p.muted},overlay:{flex:1,backgroundColor:'#0007',justifyContent:'center',padding:24},sheet:{backgroundColor:p.bg,padding:20,maxHeight:'75%',borderRadius:8},toolbar:{flexDirection:'row',justifyContent:'space-between',alignItems:'center',padding:8},button:{padding:10,borderWidth:1,borderColor:p.line,borderRadius:4},buttonText:{color:p.accent,fontSize:14}});
+const styles=p=>StyleSheet.create({
+ root:{flex:1,backgroundColor:p.paper},mast:{paddingTop:13,paddingBottom:15,alignItems:'center',borderBottomWidth:1,borderColor:p.line},mastSmall:{fontSize:10,letterSpacing:3,color:p.ink},mastTitle:{fontSize:30,fontFamily:'serif',color:p.ink},
+ content:{padding:22,paddingBottom:36,gap:16},pageTitle:{fontSize:29,fontFamily:'serif',color:p.ink,marginBottom:4},workTitle:{fontSize:31,lineHeight:38,fontFamily:'serif',color:p.ink,marginTop:10,marginBottom:10},kicker:{fontSize:11,letterSpacing:1.2,textTransform:'uppercase',color:p.muted,marginBottom:4},byline:{fontSize:15,color:p.muted,marginBottom:22},meta:{fontSize:13,lineHeight:19,color:p.muted},body:{fontSize:17,lineHeight:26,color:p.ink,fontFamily:'serif'},
+ action:{borderWidth:1,borderColor:p.line,paddingHorizontal:15,paddingVertical:11,borderRadius:4,alignItems:'center'},actionText:{fontSize:14,color:p.accent},primary:{backgroundColor:p.accent,borderColor:p.accent},primaryText:{color:p.paper,fontWeight:'600',fontSize:14},mark:{paddingHorizontal:10,paddingVertical:11},markText:{fontSize:14,color:p.accent,fontWeight:'600'},topActions:{flexDirection:'row',justifyContent:'space-between',alignItems:'center'},inlineActions:{flexDirection:'row',flexWrap:'wrap',gap:8,marginBottom:14},rule:{height:1,backgroundColor:p.line},art:{width:'100%',height:250,marginBottom:16},summary:{borderTopWidth:1,borderColor:p.line,paddingVertical:16},
+ shelf:{flexDirection:'row',flexWrap:'wrap',justifyContent:'space-between',rowGap:22,paddingBottom:20},issueCard:{width:'47%',paddingBottom:12,borderBottomWidth:5,borderColor:p.shelf},cover:{aspectRatio:0.7,width:'100%',backgroundColor:p.panel,overflow:'hidden',borderWidth:1,borderColor:p.line},coverPlaceholder:{flex:1,padding:12,justifyContent:'space-between'},coverMast:{fontFamily:'serif',fontSize:12,color:p.ink,letterSpacing:1},coverTitle:{fontFamily:'serif',fontSize:19,color:p.ink},issueTitle:{fontFamily:'serif',fontSize:19,color:p.ink,marginTop:8,marginBottom:3},miniCover:{width:58},libraryRow:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingVertical:16,borderBottomWidth:1,borderColor:p.line},libraryMain:{flex:1,flexDirection:'row',gap:13,alignItems:'center'},remove:{fontSize:26,color:p.muted,paddingHorizontal:8},nav:{flexDirection:'row',borderTopWidth:1,borderColor:p.line,paddingVertical:10},navItem:{flex:1,alignItems:'center',gap:3},navIcon:{fontSize:25,color:p.muted},navText:{fontSize:12,color:p.muted},selected:{color:p.accent,fontWeight:'700'},toolbar:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',padding:12,borderBottomWidth:1,borderColor:p.line}
+});

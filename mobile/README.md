@@ -1,24 +1,13 @@
-# The Scandinavian Quarterly mobile app
+# TSQ mobile 2.0
 
-Expo SDK 54, iOS and Android. Free reading, no accounts or analytics.
+Three tabs: Random, Issues, Library. Random selects only published poetry and fiction, avoiding immediate repeats where possible. Library retains the existing local bookmark key (including previously saved items). No account.
 
-## Run locally
-From the repository root, run the website's normal build/check commands. Deploy the mobile feed alongside the website before testing live content.
-Then:
-```sh
-cd mobile
-npm install
-npx expo install --check
-npx expo start
-```
-For Android internal testing: `npx eas-cli build --platform android --profile preview`.
-Link the project to the existing Wove Expo organisation when prompted. Do not reuse another app's package ID.
+## Publishing issues
+An issue is shown as forthcoming until its existing `published` flag is true and its optional publication date has passed at site build time. Add an editor-approved EPUB to the website and set the issue front matter's optional `epub` path to it (same-origin HTTPS when served). The reader prefers that file. If no approved EPUB is supplied, the app generates an EPUB 3 archive from the public feed, using only works explicitly marked compilation eligible and assigned to that issue; previously published work is excluded. It will not compile a forthcoming issue or guess eligibility from old feed data. Confirm editorial sequence, lineation, translations and image placement before release; an uploaded final edition is preferable for complex layouts.
 
-## Editorial workflow
-The public feed at /api/mobile.json is generated from Astro collections at website build time. Draft and future-dated works are excluded. Existing content metadata controls filters. Issue membership matches the issue field against the issue ID, slug or title. Forthcoming issues are labelled and do not expose an issue contents list.
-Add released books to src/content/mobile-books.json using objects with id, title, author, category, description, cover and url (HTTPS physical-book purchase page). No fabricated books are included. Review store policies before enabling links for digital purchases.
+The reader bundles EPUB.js and JSZip locally, renders one page at a time, supports swipe and Previous/Next, and remembers an EPUB location per edition. EPUBs are cached on device, along with the latest public feed. The app does not fetch external publication files or run scripts from issue EPUBs.
 
-Bookmarks and the last successful feed are stored locally. Text can be read offline after a successful refresh; remote images may need connectivity. Reader font and appearance controls are session-local.
+## Build and validate
+The existing GitHub Actions Android workflow installs dependencies, prepares the TSQ assets and bundled reader, runs the test suite, creates a standalone APK and uploads it. Use the artifact from the latest successful run. No terminal is required for installation. The existing website feed needs to be redeployed before the new issue eligibility fields become available.
 
-## Before release
-Verify the website build and deployed feed, test every category/language and translation, check issue membership against the live site, test offline and accessibility on both platforms, add approved TSQ icon/splash assets, confirm package identifiers, generate lockfile and build signed release artifacts.
+Automated tests cover random selection, contributor resolution, issue eligibility, and EPUB archive structure. Test actual page turns, cover layout, offline reopening and bookmark migration on Android/iOS before store release.
