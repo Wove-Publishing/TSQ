@@ -6,10 +6,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import JSZip from 'jszip';
 import {buildIssueEpub,issueWorks,safeImageURL} from './issue-content';
 import {displayAuthor} from './author-search';
+import {colors,readerHTML} from './theme';
 const HTML=require('./assets/epub-reader');
-const SOURCE={html:HTML,baseUrl:'https://tsq-reader.invalid/'};
 const CHUNK=96*1024;
-const PAPER='#f7f5ee',INK='#252c26',ACCENT='#38553e';
 function hash(value){let h=2166136261;for(let i=0;i<value.length;i++){h^=value.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16);}
 async function validateEpub(base64){
  const zip=await JSZip.loadAsync(base64,{base64:true});
@@ -44,7 +43,7 @@ async function getBook(issue,works,authors){
  await FS.writeAsStringAsync(uri,encoded,{encoding:FS.EncodingType.Base64}).catch(()=>{});
  return {encoded,version};
 }
-export default function IssueReader({issue,works,authors,onClose,saved,onSave}){
+export default function IssueReader({issue,works,authors,onClose,saved,onSave,palette=colors}){
  const ref=useRef(null);
  const [book,setBook]=useState(null),[error,setError]=useState(''),[opened,setOpened]=useState(false),[page,setPage]=useState(null),[attempt,setAttempt]=useState(0);
  useEffect(()=>{
@@ -60,7 +59,8 @@ export default function IssueReader({issue,works,authors,onClose,saved,onSave}){
    })();
    return ()=>{active=false;};
  },[issue.id,attempt]);
- const source=useMemo(()=>SOURCE,[]);
+ const source=useMemo(()=>({html:readerHTML(HTML,palette),baseUrl:'https://tsq-reader.invalid/'}),[palette]);
+ const s=useMemo(()=>styles(palette),[palette]);
  const send=(code)=>ref.current?.injectJavaScript(code+';true;');
  const message=event=>{
    let m;try{m=JSON.parse(event.nativeEvent.data);}catch{return;}
@@ -80,8 +80,8 @@ export default function IssueReader({issue,works,authors,onClose,saved,onSave}){
  const button=(label,press,disabled=false)=><Pressable accessibilityRole="button" disabled={disabled} onPress={press} style={[s.button,disabled&&{opacity:.35}]}><Text style={s.buttonText}>{label}</Text></Pressable>;
  return <View style={s.root}>
    <View style={s.top}>{button('Close',onClose)}<Text numberOfLines={1} style={s.title}>{issue.title}</Text>{button(saved?'✓ Saved':'＋ Save',onSave)}</View>
-   {error?<View style={s.center}><Text style={s.error}>Unable to open the issue.</Text><Text style={s.error}>{error}</Text>{button('Try again',()=>setAttempt(x=>x+1))}</View>:!book?<View style={s.center}><ActivityIndicator color={ACCENT}/><Text style={s.error}>Preparing your edition…</Text></View>:<WebView key={attempt} ref={ref} source={source} style={s.web} originWhitelist={['*']} javaScriptEnabled domStorageEnabled={false} allowFileAccess={false} allowUniversalAccessFromFileURLs={false} mixedContentMode="never" onMessage={message} onError={()=>setError('The EPUB reader could not start.')} onShouldStartLoadWithRequest={request=>/^(https:\/\/tsq-reader\.invalid\/|about:|blob:|data:)/.test(request.url)}/>}
+   {error?<View style={s.center}><Text style={s.error}>Unable to open the issue.</Text><Text style={s.error}>{error}</Text>{button('Try again',()=>setAttempt(x=>x+1))}</View>:!book?<View style={s.center}><ActivityIndicator color={palette.accent}/><Text style={s.error}>Preparing your edition…</Text></View>:<WebView key={attempt} ref={ref} source={source} style={s.web} originWhitelist={['*']} javaScriptEnabled domStorageEnabled={false} allowFileAccess={false} allowUniversalAccessFromFileURLs={false} mixedContentMode="never" onMessage={message} onError={()=>setError('The EPUB reader could not start.')} onShouldStartLoadWithRequest={request=>/^(https:\/\/tsq-reader\.invalid\/|about:|blob:|data:)/.test(request.url)}/>}
    <View style={s.bottom}>{button('‹ Previous',()=>send('window.turnPage(-1)'),!opened||!!error||page?.atStart===true)}<Text style={s.page}>{page?.page&&page?.total?'Page '+page.page+' / '+page.total:'Swipe to turn pages'}</Text>{button('Next ›',()=>send('window.turnPage(1)'),!opened||!!error||page?.atEnd===true)}</View>
  </View>;
 }
-const s=StyleSheet.create({root:{flex:1,backgroundColor:PAPER},top:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8,padding:11,borderBottomWidth:1,borderColor:'#d8d9cf'},title:{flex:1,textAlign:'center',fontFamily:'serif',fontSize:18,color:INK},web:{flex:1,backgroundColor:PAPER},bottom:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',padding:10,borderTopWidth:1,borderColor:'#d8d9cf',gap:6},button:{paddingHorizontal:10,paddingVertical:12,borderRadius:4,borderWidth:1,borderColor:'#d8d9cf'},buttonText:{color:ACCENT,fontSize:13,fontWeight:'600'},page:{flex:1,textAlign:'center',color:'#666d61',fontSize:11},center:{flex:1,alignItems:'center',justifyContent:'center',gap:14,padding:24},error:{fontFamily:'serif',fontSize:17,color:INK,textAlign:'center'}});
+const styles=p=>StyleSheet.create({root:{flex:1,backgroundColor:p.paper},top:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8,padding:11,borderBottomWidth:1,borderColor:p.line},title:{flex:1,textAlign:'center',fontFamily:'serif',fontSize:18,color:p.ink},web:{flex:1,backgroundColor:p.paper},bottom:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',padding:10,borderTopWidth:1,borderColor:p.line,gap:6},button:{paddingHorizontal:10,paddingVertical:12,borderRadius:4,borderWidth:1,borderColor:p.line},buttonText:{color:p.accent,fontSize:13,fontWeight:'600'},page:{flex:1,textAlign:'center',color:p.muted,fontSize:11},center:{flex:1,alignItems:'center',justifyContent:'center',gap:14,padding:24},error:{fontFamily:'serif',fontSize:17,color:p.ink,textAlign:'center'}});

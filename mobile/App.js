@@ -9,14 +9,13 @@ import {SvgUri} from 'react-native-svg';
 import {displayAuthor} from './author-search';
 import {chooseRandom,randomPool,issueWorks} from './issue-content';
 import IssueReader from './IssueReader';
+import {colors,darkColors} from './theme';
 const FEED='https://www.thescandinavianquarterly.com/api/mobile.json';
 const EMPTY={work:[],issues:[],authors:[],books:[]};
 const FEED_FILE=FS.documentDirectory+'tsq-feed-v2.json';
 const SAVED_KEY='tsq-saved-v1';
 const CATS={poetry:'Poetry',fiction:'Fiction',essay:'Essay',criticism:'Criticism',translation:'Translation',art:'Art',photography:'Photography',interview:'Interview'};
 const LANG={sv:'Swedish',nb:'Norwegian Bokmål',nn:'Norwegian Nynorsk',da:'Danish',fi:'Finnish',is:'Icelandic',fo:'Faroese',sme:'Northern Sámi',smj:'Lule Sámi',sma:'Southern Sámi',smn:'Inari Sámi',sms:'Skolt Sámi',kl:'Greenlandic',fit:'Meänkieli',fkv:'Kven',en:'English',tr:'Turkish',other:'Other'};
-const colors={paper:'#f7f5ee',ink:'#252c26',muted:'#666d61',line:'#d8d9cf',accent:'#38553e',panel:'#e8e9df',shelf:'#8e8976'};
-const darkColors={paper:'#20231f',ink:'#eeeae0',muted:'#b0b5a7',line:'#484c43',accent:'#b1c9a9',panel:'#30362e',shelf:'#736e5f'};
 const verseParser=new MarkdownIt({breaks:true,html:false,typographer:false});
 const proseParser=new MarkdownIt({breaks:false,html:false,typographer:false});
 const labelLanguage=w=>w.language==='other'&&w.languageDetail?w.languageDetail:LANG[w.language]||'';
@@ -115,7 +114,7 @@ function Main(){
    <View style={s.nav}>{[['Random','⤨'],['Issues','▤'],['Library','▱']].map(([name,symbol])=><Pressable key={name} accessibilityRole="tab" accessibilityState={{selected:tab===name}} onPress={()=>{setTab(name);setTranslated(false);}} style={s.navItem}><Text style={[s.navIcon,tab===name&&s.selected]}>{symbol}</Text><Text style={[s.navText,tab===name&&s.selected]}>{name}</Text></Pressable>)}</View>
    <Modal visible={!!detail} animationType="slide" onRequestClose={close}>
      <SafeAreaView style={s.root}>
-       {detail?.type==='issue'&&issueReady(detail.item)?<IssueReader key={detail.item.id} issue={detail.item} works={data.work} authors={data.authors} onClose={close} saved={marked('issue',detail.item)} onSave={()=>toggle('issue',detail.item)}/>:detail&&<>
+       {detail?.type==='issue'&&issueReady(detail.item)?<IssueReader key={detail.item.id} palette={p} issue={detail.item} works={data.work} authors={data.authors} onClose={close} saved={marked('issue',detail.item)} onSave={()=>toggle('issue',detail.item)}/>:detail&&<>
          <View style={s.toolbar}><Action s={s} label="Close" onPress={close}/>{mark(detail.type,detail.item)}</View>
          <ScrollView contentContainerStyle={s.content}>
            {detail.type==='work'?<><View style={s.inlineActions}><Action s={s} label="A−" onPress={()=>setFont(x=>Math.max(14,x-2))}/><Action s={s} label="A+" onPress={()=>setFont(x=>Math.min(32,x+2))}/><Action s={s} label={dark?'Light':'Dark'} onPress={()=>setDark(x=>!x)}/></View><WorkText work={detail.item} authors={data.authors} s={s} p={p} font={font} translated={translated} onTranslation={()=>setTranslated(x=>!x)}/></>:detail.type==='issue'?<><View style={{maxWidth:260,alignSelf:'center',width:'100%'}}><Cover item={detail.item} s={s}/></View><Text style={s.workTitle}>{detail.item.title}</Text><Text style={s.kicker}>{detail.item.published?'Edition pending':'Forthcoming issue'}</Text><Text style={s.body}>{detail.item.description}</Text><Text style={s.meta}>{detail.item.published?'The EPUB edition is not available yet. Refresh once it has been published.':'The issue will be available to read when it is released.'}</Text></>:<><Text style={s.workTitle}>{detail.item.title}</Text><Text style={s.body}>{detail.item.description}</Text>{detail.item.url&&<Action s={s} label="View book" onPress={()=>openURL(detail.item.url)}/>}</>}

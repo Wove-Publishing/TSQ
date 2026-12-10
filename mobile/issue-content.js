@@ -1,6 +1,7 @@
 // Public, eligible issue contents only. Stable identifiers survive the redesign.
 const JSZip = require('jszip');
 const MarkdownIt = require('markdown-it');
+const {colors} = require('./theme');
 const md = new MarkdownIt({html:false,xhtmlOut:true,linkify:false,typographer:false,breaks:false});
 const verse = new MarkdownIt({html:false,xhtmlOut:true,breaks:true,typographer:false});
 const xml = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
@@ -22,7 +23,7 @@ function safeImageURL(path) {
 }
 const XHTML = (title,body,lang='en') => '<?xml version="1.0" encoding="UTF-8"?>' +
   '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="'+xml(lang)+'" lang="'+xml(lang)+'"><head><title>'+xml(title)+'</title><link rel="stylesheet" type="text/css" href="style.css"/></head><body>'+body+'</body></html>';
-const css = 'body{font-family:serif;line-height:1.55;color:#242b24;}h1{font-size:1.65em;font-weight:normal;line-height:1.2;}h2{font-size:1.25em;}p{margin:0 0 1em;}img{max-width:100%;max-height:80vh;object-fit:contain;}figure{margin:1em 0;}blockquote{margin:1em 1.2em;} .byline{font-size:.85em;color:#62665d;margin-bottom:1.8em;} .verse p{white-space:pre-wrap;} .center{text-align:center;} .cover{text-align:center;} .cover img{width:100%;} a{color:inherit;}';
+const css = 'body{font-family:serif;line-height:1.55;color:'+colors.ink+';}h1{font-size:1.65em;font-weight:normal;line-height:1.2;}h2{font-size:1.25em;}p{margin:0 0 1em;}img{max-width:100%;max-height:80vh;object-fit:contain;}figure{margin:1em 0;}blockquote{margin:1em 1.2em;} .byline{font-size:.85em;color:'+colors.muted+';margin-bottom:1.8em;} .verse p{white-space:pre-wrap;} .center{text-align:center;} .cover{text-align:center;} .cover img{width:100%;} a{color:inherit;}';
 const types = {png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',svg:'image/svg+xml',webp:'image/webp'};
 async function buildIssueEpub(issue,works,loadAsset,authorName=w=>w.author) {
   const contents=issueWorks(issue,works);
