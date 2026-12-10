@@ -51,8 +51,8 @@ jobs:
         run: |
           if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
           npx expo install --check
-      - name: Test contributor matching and search
-        run: node --test tests/author-search.test.cjs
+      - name: Test random selection, contributor matching and EPUB generation
+        run: npm test
       - name: Generate native Android project
         run: npx expo prebuild --platform android --clean --no-install
       - name: Configure Gradle cache

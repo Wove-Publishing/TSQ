@@ -88,6 +88,8 @@ const issues = defineCollection({
     year: z.number(),
     description: z.string(),
     cover: z.string().optional(),
+    // Optional path to the editor-approved EPUB edition.
+    epub: z.string().optional(),
     published: z.boolean().default(false),
     publish_date: z.coerce.date().optional()
   })
