@@ -8,9 +8,9 @@ venue: "Oulu Art Museum, Kasarmintie 9"
 start_date: "2026-10-16"
 end_date: "2027-02-14"
 summary: "An exhibition developed by Photo North asks whether adaptation to environmental and social change must mean acceptance. The artists include Sámi practitioners Matti Aikio and Hans Pieski, alongside international photographers and media artists investigating how humans and nature change together."
-schedule_note: "Closed Mondays. Through 22 Dec: Tue–Thu 09:00–18:00, Fri 11:00–19:00, weekends 11:00–18:00. 23 Dec 09:00–16:00; 24–27 Dec closed; 29–30 Dec 11:00–18:00; 31 Dec–1 Jan closed. Check remaining 2027 hours."
+schedule_note: "Closed Mondays. Through 22 Dec: Tue–Thu 09:00–18:00, Fri 11:00–19:00, weekends 11:00–18:00. 23 Dec 09:00–16:00; 24–27 Dec closed; 29–30 Dec 11:00–18:00; 31 Dec–1 Jan closed. 2–3 and 5–6 Jan 11:00–18:00; 4 Jan closed. Check later 2027 hours."
 official_url: "https://ouluntaidemuseo.fi/nayttely/sopeutuminen/"
-last_verified: "2026-12-07"
+last_verified: "2026-12-14"
 draft: false
 cancelled: false
 ---
@@ -19,3 +19,5 @@ Oulu Art Museum exhibition page checked 2026-11-23, confirms 16 Oct 2026–14 Fe
 2026-11-30: Dates and updated December hours confirmed at exhibition page and https://ouluntaidemuseo.fi/aukioloajat-ja-paasymaksut/ . 2027 exceptions not yet published.
 
 2026-12-07: Exhibition dates and revised December hours checked at the official event page and https://ouluntaidemuseo.fi/aukioloajat-ja-paasymaksut/ . 23 December closes at 16:00; 31 December and 1 January are now listed closed. Other 2027 exceptions remain unconfirmed.
+
+2026-12-14: Exhibition dates reconfirmed at https://ouluntaidemuseo.fi/en/ and English visitor hours https://ouluntaidemuseo.fi/en/opening-hours-and-entrance-fees/ now specify 1–6 January. Later exceptions not published there.
