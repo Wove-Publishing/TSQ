@@ -1,4 +1,36 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const contactForm = 'https://tally.so/embed/9qz9DE?alignLeft=1&hideTitle=1&dynamicHeight=1';
 ---
-<BaseLayout title="Contact"><article class="standard-page"><header class="page-heading wrap"><h1>Contact TSQ</h1></header><div class="gh-content"><p>Submissions are currently closed until January 2027. We are not accepting new work during this period. For questions about an existing submission:</p><p><a class="email-address" href="mailto:submissions@thescandinavianquarterly.com">submissions@thescandinavianquarterly.com</a></p></div></article></BaseLayout>
+
+<BaseLayout title="Contact">
+  <article class="standard-page">
+    <header class="page-heading wrap"><h1>Contact TSQ</h1></header>
+    <div class="gh-content">
+      <p>Use the form below for general enquiries about The Scandinavian Quarterly.</p>
+      <iframe
+        class="contact-form"
+        data-tally-src={contactForm}
+        loading="lazy"
+        width="100%"
+        height="1050"
+        title="The Scandinavian Quarterly contact form"
+        sandbox="allow-forms allow-scripts allow-same-origin"
+        referrerpolicy="no-referrer"
+      ></iframe>
+      <h2>Submissions</h2>
+      <p>Submissions are currently closed until January 2027. For questions about an existing submission, email <a class="email-address" href="mailto:submissions@thescandinavianquarterly.com">submissions@thescandinavianquarterly.com</a>.</p>
+    </div>
+  </article>
+</BaseLayout>
+
+<script is:inline src="https://tally.so/widgets/embed.js" async onload="window.Tally?.loadEmbeds()"></script>
+
+<style>
+  .contact-form {
+    display: block;
+    width: 100%;
+    border: 0;
+  }
+</style>
