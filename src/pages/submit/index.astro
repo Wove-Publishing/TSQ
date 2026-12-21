@@ -1,13 +1,24 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// Enable only once TSQ announces that quarterly submissions have reopened.
+const quarterlySubmissionsOpen: boolean = false;
+const quarterlyForm = 'https://tally.so/embed/RG7xLp?transparentBackground=1&dynamicHeight=1';
 ---
-<BaseLayout title="Submit" description="Submission guidelines for The Scandinavian Quarterly. Submissions are closed until January 2027.">
-<article class="standard-page"><header class="page-heading wrap"><h1>Submit your work</h1><p class="standfirst">Submissions are closed until January 2027.</p></header><div class="gh-content"><div class="email-panel">
+<BaseLayout title="Submit" description={quarterlySubmissionsOpen ? "Submit work for a quarterly issue of The Scandinavian Quarterly." : "Submission guidelines for The Scandinavian Quarterly. Submissions are closed until January 2027."}>
+<article class="standard-page"><header class="page-heading wrap"><h1>Submit your work</h1><p class="standfirst">{quarterlySubmissionsOpen ? "Submit work for a quarterly issue." : "Submissions are closed until January 2027."}</p></header><div class="gh-content">{quarterlySubmissionsOpen ? (
+<section aria-labelledby="quarterly-submissions-heading">
+  <h2 id="quarterly-submissions-heading">Quarterly Issue Submissions</h2>
+  <p><a href="/submission-guidelines/">Read the submission guidelines</a> before attaching your work.</p>
+  <iframe class="quarterly-form" data-tally-src={quarterlyForm} loading="lazy" width="100%" height="1100" title="Quarterly Issue Submissions" sandbox="allow-forms allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
+  <noscript><p><a href="https://tally.so/r/RG7xLp">Open the quarterly submissions form</a></p></noscript>
+</section>
+) : (<div class="email-panel">
 
 <h2>Submissions are closed</h2>
 <p>We are not accepting new work until January 2027. We will announce the reopening date on this page.</p>
 <div class="inline-actions"><a class="button" href="/submission-guidelines/">Read full guidelines</a></div>
-</div><div class="submission-policy-panel"><h2>After reopening</h2><p>Once submissions reopen, we aim to respond within <strong>48 hours</strong>. Please tell us in your email whether the work has been published before, and if so, where it first appeared.</p><p>Previously published work may be considered for the TSQ website if you retain republication rights. Work first published by TSQ may be considered for our quarterly digital issues and annual October print issue. Work shared only on social media remains eligible for print consideration.</p><p><strong>Contributors retain copyright.</strong> TSQ asks for first publication rights without exclusivity, plus non-exclusive permission to keep published work available in our digital issue archives and distribute complete issues through libraries and authorised library platforms. Permission for the annual print edition is agreed separately. <a href="/submission-guidelines/#rights">Read our rights policy</a>.</p></div>
+</div>)}<div class="submission-policy-panel"><h2>{quarterlySubmissionsOpen ? "After you submit" : "After reopening"}</h2><p>{quarterlySubmissionsOpen ? "We aim" : "Once submissions reopen, we aim"} to respond within <strong>48 hours</strong>. Please tell us in your {quarterlySubmissionsOpen ? "submission" : "email"} whether the work has been published before, and if so, where it first appeared.</p><p>Previously published work may be considered for the TSQ website if you retain republication rights. Work first published by TSQ may be considered for our quarterly digital issues and annual October print issue. Work shared only on social media remains eligible for print consideration.</p><p><strong>Contributors retain copyright.</strong> TSQ asks for first publication rights without exclusivity, plus non-exclusive permission to keep published work available in our digital issue archives and distribute complete issues through libraries and authorised library platforms. Permission for the annual print edition is agreed separately. <a href="/submission-guidelines/#rights">Read our rights policy</a>.</p></div>
 <h2>What we read</h2><div class="guideline-grid">
 <section><h3>Poetry</h3><p>Poetry from Nordic writers and poets elsewhere whose work meaningfully engages with the Nordic region, languages, cultures or literary traditions.</p></section>
 <section><h3>Fiction</h3><p>Short fiction and narrative work with a clear literary or cultural fit for TSQ.</p></section>
@@ -17,3 +28,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 <section><h3>Art &amp; Photography</h3><p>Original visual work, photo essays, documentary photography and artwork suitable for digital publication.</p></section>
 </div><p class="static-notice"><strong>Our publishing schedule:</strong> Four free digital issues each year, in January, April, July and October, and one print issue each October. Reprints from other publications are considered for the website only.</p></div></article>
 </BaseLayout>
+
+{quarterlySubmissionsOpen && <script is:inline src="https://tally.so/widgets/embed.js" async onload="window.Tally?.loadEmbeds()"></script>}
+
+<style>
+  .quarterly-form { display: block; width: 100%; border: 0; }
+</style>
