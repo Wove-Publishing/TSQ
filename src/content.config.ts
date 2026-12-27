@@ -95,4 +95,18 @@ const issues = defineCollection({
   })
 });
 
-export const collections = { work, contributors, issues, events };
+const products = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/products' }),
+  schema: z.object({
+    title: z.string().min(1),
+    slug: z.string().regex(/^[a-z0-9-]+$/),
+    description: z.string().min(1),
+    image: z.string().optional(),
+    image_alt: z.string().optional(),
+    price: z.string().min(1),
+    checkout_url: z.string().url().refine(value => value.startsWith('https://'), 'Use a secure HTTPS checkout URL'),
+    draft: z.boolean().default(true)
+  })
+});
+
+export const collections = { work, contributors, issues, events, products };

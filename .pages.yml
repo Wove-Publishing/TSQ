@@ -686,3 +686,60 @@ content:
         label: Editorial notes (internal)
         type: text
         description: Optional source notes and checks. Not displayed on the website.
+
+  - name: products
+    label: Shop / Products
+    type: collection
+    path: src/content/products
+    format: yaml-frontmatter
+    subfolders: false
+    filename:
+      template: "{slug}.md"
+      field: false
+    view:
+      fields: [title, price, draft]
+      primary: title
+      sort: [title]
+      search: [title]
+      default:
+        sort: title
+        order: asc
+    fields:
+      - name: title
+        label: Product name
+        type: string
+        required: true
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+        pattern: "^[a-z0-9-]+$"
+      - name: description
+        label: Product description
+        type: text
+        required: true
+      - name: image
+        label: Product image
+        type: image
+        options:
+          media: images
+          rename: safe
+      - name: image_alt
+        label: Image description
+        type: string
+      - name: price
+        label: Display price
+        type: string
+        required: true
+        description: Include the currency, e.g. 150 SEK. Match the actual checkout price.
+      - name: checkout_url
+        label: Checkout link
+        type: string
+        required: true
+        description: Secure HTTPS payment link for this exact product.
+        pattern: "^https://.+$"
+      - name: draft
+        label: Draft
+        type: boolean
+        default: true
+        description: Turn off only when the product, price and checkout link are ready.

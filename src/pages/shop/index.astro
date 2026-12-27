@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const products = (await getCollection('products', ({ data }) => !data.draft))
+  .sort((a, b) => a.data.title.localeCompare(b.data.title, 'en'));
+---
+<BaseLayout title="Shop" description="Shop The Scandinavian Quarterly.">
+  <article class="standard-page">
+    <header class="page-heading wrap">
+      <h1>Shop</h1>
+    </header>
+    <div class="wrap shop-content">
+      {products.length ? (
+        <div class="product-grid">
+          {products.map(({ data }) => (
+            <article class="product">
+              {data.image && <img class="product-image" src={data.image} alt={data.image_alt || data.title} loading="lazy" decoding="async" />}
+              <div class="product-copy">
+                <h2>{data.title}</h2>
+                <p class="product-price">{data.price}</p>
+                <p class="product-description">{data.description}</p>
+                <a class="button" href={data.checkout_url} aria-label={`Buy ${data.title}`}>Buy now</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p class="shop-empty">Products will be available here soon.</p>
+      )}
+    </div>
+  </article>
+</BaseLayout>
+<style>
+  .shop-content { min-height: 28vh; }
+  .shop-empty { border-top: 1px solid var(--rule); padding-top: 24px; color: var(--muted); }
+  .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 255px), 1fr)); gap: 42px 28px; }
+  .product { border-top: 1px solid var(--rule); padding-top: 18px; display: flex; flex-direction: column; min-width: 0; }
+  .product-image { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; }
+  .product-copy { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 18px 0 0; }
+  .product-copy h2 { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.2; margin: 0 0 10px; }
+  .product-price { font-weight: 600; margin: 0 0 12px; }
+  .product-description { color: var(--muted); line-height: 1.55; margin: 0 0 20px; }
+  .product-copy .button { margin-top: auto; }
+</style>
