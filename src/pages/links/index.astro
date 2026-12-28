@@ -34,6 +34,11 @@ const links = [
         <h1>A Magazine of Nordic Literature and Culture</h1>
         <p>Writing and art from the Nordic region and beyond.</p>
       </header>
+      <div class="app-download">
+        <a href="https://apps.apple.com/se/app/the-scandinavian-quarterly/id6845345799" aria-label="Download The Scandinavian Quarterly on the App Store">
+          <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" width="145" height="48" />
+        </a>
+      </div>
       <nav class="links-list" aria-label="Explore The Scandinavian Quarterly">
         {links.map(({label,href}) => (
           <a href={href} class="links-item">
@@ -61,6 +66,9 @@ const links = [
     margin: 0 0 11px;
   }
   .links-heading p { font: 13px/1.6 var(--sans); color: var(--muted); margin: 0; }
+  .app-download { display: flex; justify-content: center; margin: 0 0 26px; }
+  .app-download a { display: inline-flex; align-items: center; padding: 3px; }
+  .app-download img { display: block; width: auto; height: 48px; }
   .links-list { display: grid; gap: 10px; }
   .links-item {
     display: flex;
