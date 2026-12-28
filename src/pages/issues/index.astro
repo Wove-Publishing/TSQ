@@ -4,4 +4,22 @@ import { getCollection } from 'astro:content';
 const monthOrder = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const issues = (await getCollection('issues')).sort((a,b)=> b.data.year - a.data.year || monthOrder.indexOf(b.data.month) - monthOrder.indexOf(a.data.month));
 ---
-<BaseLayout title="Issues"><article class="standard-page"><header class="page-heading wrap"><h1>Issues</h1><p class="standfirst">Free digital issues in January, April, July and October, with one annual print issue published each October.</p></header><div class="wrap">{issues.map((issue,index)=><section class="current-issue"><div class="issue-cover">{issue.data.cover && <img src={issue.data.cover} alt={`${issue.data.title} cover`} />}</div><div class="issue-copy"><p class="eyebrow">{issue.data.published ? 'Online issue' : 'Forthcoming issue'}</p><h2>{issue.data.title}</h2><p>{issue.data.description}</p><div class="inline-actions"><a class={issue.data.published ? "read-button" : "button"} href={`/issues/${issue.id}/`}>{issue.data.published ? "READ ISSUE" : "PREVIEW ISSUE"}</a>{index===0 && <a class="read-link" href="/submit/">Submission information</a>}</div></div></section>)}</div></article></BaseLayout>
+<BaseLayout title="Issues"><article class="standard-page"><header class="page-heading wrap"><h1>Issues</h1><p class="standfirst">Four free digital issues in January, April, July and October, with annual special print editions in April and October.</p></header><div class="wrap">{issues.map((issue,index)=><section class="current-issue"><div class="issue-cover">{issue.data.cover && <img src={issue.data.cover} alt={`${issue.data.title} cover`} />}</div><div class="issue-copy"><p class="eyebrow">{issue.data.published ? 'Online issue' : 'Forthcoming issue'}</p><h2>{issue.data.title}</h2><p>{issue.data.description}</p><div class="inline-actions"><a class={issue.data.published ? "read-button" : "button"} href={`/issues/${issue.id}/`}>{issue.data.published ? "READ ISSUE" : "PREVIEW ISSUE"}</a>{index===0 && <a class="read-link" href="/submit/">Submission information</a>}</div></div></section>)}
+<section class="section" aria-labelledby="annual-print-specials">
+  <div class="section-heading"><h2 id="annual-print-specials">Annual print specials</h2></div>
+  <div class="guideline-grid">
+    <section>
+      <p class="eyebrow">April 2027</p>
+      <h3>Ekphrastic Issue</h3>
+      <p>Each April, we publish a special issue in digital and print editions. In 2027, all poetry and prose in this issue will interpret or be inspired by the selected works of art.</p>
+      <a class="read-link" href="/submission-guidelines/#april-special">Submission guidelines</a>
+    </section>
+    <section>
+      <p class="eyebrow">Every October</p>
+      <h3>The Nordic Review of Books</h3>
+      <p>Our annual digital and print special devoted to Nordic books published in the same calendar year. Reviews of books published in other years may be considered for our regular January and July issues.</p>
+      <a class="read-link" href="/submission-guidelines/#nordic-review-of-books">Submission guidelines</a>
+    </section>
+  </div>
+</section>
+</div></article></BaseLayout>

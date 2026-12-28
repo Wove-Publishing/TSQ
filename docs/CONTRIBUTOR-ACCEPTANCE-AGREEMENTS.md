@@ -21,7 +21,7 @@ Before publication, please review the terms below and confirm your agreement by 
 1. **Copyright and first publication.** You retain copyright and all rights not expressly granted here. TSQ receives non-exclusive permission to publish the named work first, on its website and in the named digital issue. That first-publication permission is exercised when the work first appears publicly through TSQ. After publication you may share, republish or otherwise use your work immediately. There is no post-publication exclusivity period or embargo.
 2. **Website and issue archives.** You grant TSQ a continuing, non-exclusive licence to reproduce, host, display and distribute the published version of the named work on its website and within the **[MONTH YEAR] digital issue**, including its long-term digital archive and standard reader formats (such as web, PDF, EPUB and the TSQ app). This permission continues for as long as TSQ maintains access to those published archives, without restricting your own future use.
 3. **Library distribution and preservation.** You permit TSQ to supply the complete named digital issue to public, academic and research libraries, institutional distribution services, legal-deposit and preservation bodies, and approved library platforms. Those parties may store, reproduce as technically necessary, catalogue, preserve, display and provide reader access to or digitally lend the **issue**. Bibliographic indexing and searching within the issue are allowed. Neither TSQ nor its distribution partners may license, sell or publish your contribution as a separate, standalone work, or place it in a different collection, without your additional permission.
-4. **Print publication.** This agreement does not include print rights. Should TSQ later select the work for its annual October print issue, we will ask for your separate, non-exclusive approval for that specific edition.
+4. **Print publication.** This agreement does not include print rights. Should TSQ later select the work for an April or October print special, we will ask for your separate, non-exclusive approval for that specific edition.
 5. **Editorial treatment and credit.** You will be credited by your agreed author or artist name. We will seek your approval for substantive changes to your work before publication. Copyright is not transferred to TSQ.
 6. **Prior publication and third-party material.** You confirm you have the authority to grant these permissions, have told us about any earlier publication (including social media), and will inform us if the work's publication status or permissions change before its first appearance at TSQ. If the work is a translation or uses third-party material, the relevant rights and credits must also be cleared.
 7. **Payment.** TSQ does not currently offer an honorarium for this publication. Any use beyond the permissions above requires a separate agreement.
@@ -54,7 +54,7 @@ Please confirm the following terms by replying to this email:
 - You retain copyright and grant TSQ **non-exclusive permission** to publish and keep the named work available on the TSQ website and in its website archive.
 - If this is the work's **first publication**, you give TSQ permission to publish it first. You may republish it elsewhere immediately after TSQ publishes it, without an exclusivity period.
 - If this is a **reprint**, no first-publication rights are requested. Please identify the first publication and confirm that you have permission to republish the work with TSQ. We will credit the original publication where appropriate.
-- This agreement **does not** authorise inclusion in a digital issue, the annual October print edition or a third-party library issue distribution programme. We will request separate permission if we later wish to include the work in an eligible digital or print issue.
+- This agreement **does not** authorise inclusion in a digital issue, an April or October print edition or a third-party library issue distribution programme. We will request separate permission if we later wish to include the work in an eligible digital or print issue.
 - We will credit your agreed contributor name and obtain approval for substantive editorial changes. No monetary payment is currently offered. Any unrelated reuse requires separate agreement.
 - You confirm you hold the necessary permissions, including those for translations and third-party material, where relevant.
 
@@ -92,15 +92,15 @@ The Scandinavian Quarterly
 Wove Publishing AB  
 submissions@thescandinavianquarterly.com
 
-## D. October annual print issue addendum
+## D. April or October special print issue addendum
 
-Use only when a contributor has been **selected for print**. Obtain specific consent whether the work first appeared in a digital issue or on the website. Do not presume that a digital acceptance also covers print.
+Use only when a contributor has been **selected for print** in the April special or October edition of *The Nordic Review of Books*. Specify the exact month, year and issue designation. Obtain specific consent whether the work first appeared in a digital issue or on the website. Do not presume that a digital acceptance also covers print.
 
-**Subject:** Print publication offer for “[WORK TITLE]” | TSQ October [YEAR]
+**Subject:** Print publication offer for “[WORK TITLE]” | TSQ [MONTH YEAR]
 
 Dear [FIRST NAME],
 
-We would like to include **“[WORK TITLE]”** in the **October [YEAR] annual print issue** of *The Scandinavian Quarterly*.
+We would like to include **“[WORK TITLE]”** in the **[MONTH YEAR] special print issue** of *The Scandinavian Quarterly*.
 
 You retain copyright. We request a non-exclusive licence to reproduce the agreed work in that specific print edition, produce further copies or reprints of the **same edition**, and sell, donate, supply and distribute those complete issues to readers, booksellers, public and academic libraries, and preservation and legal-deposit institutions. We will credit you and seek approval for substantive editorial revisions.
 
@@ -108,7 +108,7 @@ This is not a transfer of copyright or an exclusive print licence. You may repub
 
 **Please reply:**
 
-“I, [FULL NAME], grant *The Scandinavian Quarterly*, published by Wove Publishing AB, the non-exclusive print permissions above for ‘[WORK TITLE]’ in its October [YEAR] print issue, including subsequent copies or reprints of that same issue.”
+“I, [FULL NAME], grant *The Scandinavian Quarterly*, published by Wove Publishing AB, the non-exclusive print permissions above for ‘[WORK TITLE]’ in its [MONTH YEAR] print issue, including subsequent copies or reprints of that same issue.”
 
 The Editors  
 The Scandinavian Quarterly  
@@ -117,7 +117,7 @@ submissions@thescandinavianquarterly.com
 
 ## Editorial checklist
 
-1. **Choose the correct offer.** First publication in a named digital issue (A), website only (B), later digital issue inclusion (C), or annual October print (D). Send each needed offer separately; never silently expand an earlier licence.
+1. **Choose the correct offer.** First publication in a named digital issue (A), website only (B), later digital issue inclusion (C), or April or October print special (D). Send each needed offer separately; never silently expand an earlier licence.
 2. **Identify the exact works.** Replace every placeholder, list all accepted titles, identify the contributor and the agreed publication format, and use the correct month and year. Do not grant rights to unnamed future issues.
 3. **Verify eligibility.** Confirm prior publication, original publication credit for reprints, authority to license photographs and visual art, and translation and underlying-work permissions where relevant. Work posted only on social media may be considered for first publication in TSQ's issue compilations under current policy.
 4. **Obtain affirmative consent.** Ask the rights holder to reply with the explicit acceptance statement. If a rights holder is represented by an agent, verify that the agent is authorised. Do not treat submission or silence as consent.
