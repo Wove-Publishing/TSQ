@@ -94,7 +94,7 @@ submissions@thescandinavianquarterly.com
 
 ## D. April or October special print issue addendum
 
-Use only when a contributor has been **selected for print** in the April special or October edition of *The Nordic Review of Books*. Specify the exact month, year and issue designation. Obtain specific consent whether the work first appeared in a digital issue or on the website. Do not presume that a digital acceptance also covers print.
+Use only when a contributor has been **selected for print** in the April edition of *The Annual Spring Issue* or October edition of *The Nordic Review of Books*. Specify the exact month, year and issue designation. Obtain specific consent whether the work first appeared in a digital issue or on the website. Do not presume that a digital acceptance also covers print.
 
 **Subject:** Print publication offer for “[WORK TITLE]” | TSQ [MONTH YEAR]
 
