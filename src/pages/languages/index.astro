@@ -9,7 +9,7 @@ const groups = languageGroups.map(group=>({
   count: entries.filter(entry=>appearsInLanguageGroup(entry.data,group.id)).length
 }));
 ---
-<BaseLayout title="Languages" description="Discover literature in the original languages of the Nordic region, as well as English.">
+<BaseLayout title="Languages" description="Discover literature by original language, including Nordic languages and Estonian, as well as writing in English.">
   <article class="standard-page language-index">
     <header class="page-heading wrap">
       
@@ -17,7 +17,7 @@ const groups = languageGroups.map(group=>({
       <p class="standfirst">Literature across languages, read as it was written.</p>
     </header>
     <div class="wrap language-intro">
-      <p>Browse the original languages of Nordic writing, or explore work available to read in English, including translations. Open any language to find poetry, fiction, essays and criticism.</p>
+      <p>Browse work by original language, including Nordic languages and Estonian, or explore work available to read in English, including translations. Open any language to find poetry, fiction, essays and criticism.</p>
     </div>
     <div class="wrap language-index-grid">
       {groups.map(group=><a class="language-index-card" href={`/languages/${group.id}/`}>

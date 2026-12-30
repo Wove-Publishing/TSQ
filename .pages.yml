@@ -146,6 +146,8 @@ content:
               label: Meänkieli
             - name: fkv
               label: Kven
+            - name: et
+              label: Estonian
             - name: en
               label: English
             - name: tr
@@ -194,6 +196,8 @@ content:
               label: Meänkieli
             - name: fkv
               label: Kven
+            - name: et
+              label: Estonian
             - name: en
               label: English
             - name: tr

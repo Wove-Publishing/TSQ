@@ -10,9 +10,9 @@ const work = defineCollection({
     contributor: z.string(),
     category: z.enum(['poetry', 'fiction', 'essay', 'criticism', 'translation', 'art', 'photography', 'interview']),
     // Languages are assigned explicitly; do not assume older entries were originally English.
-    original_language: z.enum(['sv', 'nb', 'nn', 'da', 'fi', 'is', 'fo', 'sme', 'smj', 'sma', 'smn', 'sms', 'kl', 'fit', 'fkv', 'en', 'tr', 'other']).optional(),
+    original_language: z.enum(['sv', 'nb', 'nn', 'da', 'fi', 'is', 'fo', 'sme', 'smj', 'sma', 'smn', 'sms', 'kl', 'fit', 'fkv', 'et', 'en', 'tr', 'other']).optional(),
     // Optional language of the text in Work, when different from its source language.
-    publication_language: z.enum(['sv', 'nb', 'nn', 'da', 'fi', 'is', 'fo', 'sme', 'smj', 'sma', 'smn', 'sms', 'kl', 'fit', 'fkv', 'en', 'tr', 'other']).optional(),
+    publication_language: z.enum(['sv', 'nb', 'nn', 'da', 'fi', 'is', 'fo', 'sme', 'smj', 'sma', 'smn', 'sms', 'kl', 'fit', 'fkv', 'et', 'en', 'tr', 'other']).optional(),
     publication_language_detail: z.string().optional(),
     is_translation: z.boolean().default(false),
     // Optional author-specified visual alignment for verse on the website.
