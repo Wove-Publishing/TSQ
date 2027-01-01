@@ -1,10 +1,12 @@
 ---
 import Header from '../components/Header.astro';
+import EditorialHomeHeader from '../components/EditorialHomeHeader.astro';
 import Footer from '../components/Footer.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 import { site } from '../data/site';
 interface Props { title?: string; description?: string; canonical?: string; isArticle?: boolean; articleImage?: string; }
 const { title, description = site.description, canonical, isArticle = false, articleImage } = Astro.props;
+const isHome = Astro.url.pathname === '/';
 const fullTitle = title ? `${title} · ${site.title}` : site.title;
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, site.url).toString();
 ---
@@ -28,11 +30,11 @@ const canonicalUrl = canonical ?? new URL(Astro.url.pathname, site.url).toString
   <link rel="icon" href="/assets/images/tsq-icon.png" />
   <link rel="apple-touch-icon" href="/assets/images/tsq-icon.png" />
   <script is:inline>(function(){if(localStorage.getItem('tsq-theme')==='dark')document.documentElement.classList.add('dark-mode')})();</script>
-  <link rel="stylesheet" href="/assets/css/screen.css?v=editorial-20270101c" />
+  <link rel="stylesheet" href="/assets/css/screen.css?v=editorial-20270101d" />
 </head>
-<body>
+<body class:list={{ "home-editorial-page": isHome }}>
   <a class="skip-link" href="#main">Skip to content</a>
-  <Header />
+  {isHome ? <EditorialHomeHeader /> : <Header />}
   <main id="main"><slot /></main>
   <NewsletterSignup />
   <Footer />

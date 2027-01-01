@@ -1,26 +1,100 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site } from '../data/site';
-import WorkCard from '../components/WorkCard.astro';
-import NordicCalendarPromo from '../components/NordicCalendarPromo.astro';
 import { getCollection } from 'astro:content';
+import { getOriginalLanguage } from '../data/originalLanguages';
+import { site } from '../data/site';
+
 const work = (await getCollection('work', ({data}) => !data.draft)).sort((a,b)=>b.data.publish_date.valueOf()-a.data.publish_date.valueOf());
-const latest = work.slice(0,6);
+const contributors = await getCollection('contributors', ({data}) => !data.draft);
+const names = new Map(contributors.map(entry=>[entry.id,entry.data.name]));
+const issues = (await getCollection('issues')).sort((a,b)=>(b.data.publish_date?.valueOf()??0)-(a.data.publish_date?.valueOf()??0));
+const currentIssue = issues[0];
+const author = (entry: typeof work[number])=>names.get(entry.data.contributor) ?? entry.data.contributor.replace(/-/g,' ');
+const url = (entry: typeof work[number])=>`/work/${entry.id}/`;
+const authorUrl = (entry: typeof work[number])=>`/contributors/${entry.data.contributor}/`;
+const categoryLabels: Record<string,string> = { poetry:'Poetry', fiction:'Fiction', essay:'Essay', criticism:'Criticism', translation:'Translation', art:'Art', photography:'Photography', interview:'Interview' };
 const poem = work.find(x=>x.data.category==='poetry');
 const fiction = work.find(x=>x.data.category==='fiction');
-const image = work.find(x=>['art','photography'].includes(x.data.category));
+const artwork = work.find(x=>['art','photography'].includes(x.data.category));
+const weekly = [{ label:'Poem of the Week', entry:poem },{ label:'Story of the Week', entry:fiction },{ label:'Image of the Week', entry:artwork }];
+const weeklyIds = new Set(weekly.map(item=>item.entry?.id));
+const availableLead = work.filter(entry=>!weeklyIds.has(entry.id));
+// This selection is editorial, not simply the most recent upload. Fall back safely if the chosen work is removed.
+const lead = availableLead.find(entry=>entry.id==='life-on-earth') ?? availableLead.find(entry=>entry.data.featured) ?? availableLead[0];
+const leadIssue = issues.find(issue=>issue.id===lead?.data.issue);
+const balke = lead?.id === 'life-on-earth';
+const leadImage = lead?.data.featured_image ?? (balke ? '/assets/images/pederbalke-thenorthcapebymoonlight-20191674-metropolitanmuseumofart.jpg' : undefined);
+const leadAlt = lead?.data.featured_image_alt ?? (balke ? 'Moonlight illuminates a small boat and dark cliffs at Norway’s North Cape, painted by Peder Balke.' : '');
+const leadDeck = balke ? 'On Theis Ørntoft’s Habitat and the intertwined realities of personal and ecological collapse.' : lead?.data.excerpt;
+const excludeIds = new Set([...weeklyIds,lead?.id]);
+const recent = work.filter(entry=>!excludeIds.has(entry.id));
+const usedAuthors = new Set([lead?.data.contributor,...weekly.map(item=>item.entry?.data.contributor)]);
+const latest:typeof work = [];
+for (const entry of recent) {
+  if (latest.length===3) break;
+  if (!usedAuthors.has(entry.data.contributor)) {
+    latest.push(entry); usedAuthors.add(entry.data.contributor);
+  }
+}
+for (const entry of recent) {
+  if (latest.length===3) break;
+  if (!latest.includes(entry)) latest.push(entry);
+}
+const monthName = currentIssue?.data.month;
+const launchDate = currentIssue?.data.publish_date?.toLocaleDateString('en-GB',{day:'numeric', month:'long',year:'numeric',timeZone:'UTC'});
 ---
 <BaseLayout title="Home">
-  <div class="wrap home">
-    <section class="static-hero"><div class="lead-copy"><h1>{site.tagline}</h1><p class="standfirst">Fiction, poetry, essays, criticism, translation, art and photography from around the world, rooted in the Nordic region.</p><p class="publication-rhythm">Free quarterly online issues, with <a href="/issues/#annual-print-specials">special print editions in April and October</a>.</p><div class="inline-actions"><a class="button" href="/submit/">Submit your work</a><a class="read-link" href="/about/">About the magazine</a></div></div><div class="static-hero-art"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Lofoten%2C_Norway_%28Unsplash%29.jpg/1280px-Lofoten%2C_Norway_%28Unsplash%29.jpg" alt="Aurora borealis above the mountains and coast at Flakstad, Lofoten, Norway. Photograph by Johannes Groll." width="1280" height="853" decoding="async" fetchpriority="high" /></div></section>
-    <div class="weekly-grid">
-      <section class="weekly-slot"><p class="eyebrow">Poem of the Week</p>{poem ? <><h3><a href={`/work/${poem.id}/`}>{poem.data.title}</a></h3><p>{poem.data.excerpt ?? ''}</p></> : <><h3>A space for poetry.</h3><p>New writing forthcoming.</p></>}</section>
-      <section class="weekly-slot"><p class="eyebrow">Story of the Week</p>{fiction ? <><h3><a href={`/work/${fiction.id}/`}>{fiction.data.title}</a></h3><p>{fiction.data.excerpt ?? ''}</p></> : <><h3>A space for fiction.</h3><p>New writing forthcoming.</p></>}</section>
-      <section class="weekly-slot"><p class="eyebrow">Image of the Week</p>{image ? <><h3><a href={`/work/${image.id}/`}>{image.data.title}</a></h3><p>{image.data.excerpt ?? ''}</p></> : <><h3>Art &amp; photography.</h3><p>New visual work forthcoming.</p></>}</section>
-    </div>
-    <section class="current-issue"><div class="issue-cover"><img src="/assets/images/january-27-cover.svg" alt="The Scandinavian Quarterly January 2027 cover" /></div><div class="issue-copy"><h2>January 2027</h2><p>Our first quarterly collection of fiction, poetry, essays, criticism, translation, art and photography launches on 15 January 2027. Every piece published by TSQ is free to read online.</p><div class="inline-actions"><a class="button" href="/issues/january-2027/">Explore the issue</a><a class="read-link" href="/submit/">Submission information</a></div></div></section>
-    <section class="section"><div class="section-heading"><h2>Latest</h2><a href="/latest/">All new work</a></div>{latest.length ? <div class="story-grid">{latest.map(entry=><WorkCard entry={entry}/>)}</div> : <div class="story-grid"><article class="placeholder-card"><p class="eyebrow">News</p><h3>January 2027</h3><p>Our first online issue launches on 15 January 2027. New work and contributor announcements will appear here.</p></article><article class="placeholder-card"><p class="eyebrow">Submissions</p><h3>April 2027: The Spring Annual</h3><p>Submissions are open for our first special print issue.</p><a class="read-button" href="/submission-guidelines/">READ GUIDELINES</a></article><article class="placeholder-card"><p class="eyebrow">The magazine</p><h3>Free to read</h3><p>TSQ does not place published work behind a paywall. Readers who want to support the magazine can donate.</p><a class="read-link" href="/donate/">Support TSQ</a></article></div>}</section>
-    <NordicCalendarPromo />
-    <section class="newsletter"><div><h2>April 2027: The Spring Annual</h2><p>The Spring Annual will be published in print and digitally. Submissions are open to writers and artists from anywhere in the world.</p></div><div><a class="button" href="/submission-guidelines/">Read submission guidelines</a></div></section>
+  <div class="wrap editorial-home">
+    <section class="home-front" aria-label="Featured writing and this week">
+      {lead ? <article class="home-feature">
+        <p class="home-label">{leadIssue && <><a href={`/issues/${leadIssue.id}/`}>From the {leadIssue.data.month} issue</a><span aria-hidden="true"> / </span></>}{categoryLabels[lead.data.category] ?? lead.data.category}</p>
+        <h1><a href={url(lead)}>{lead.data.title}</a></h1>
+        {leadDeck && <p class="home-feature-deck">{leadDeck}</p>}
+        <p class="home-author"><a href={authorUrl(lead)}>{author(lead)}</a></p>
+        {leadImage && <figure class="home-feature-figure">
+          <a href={url(lead)} aria-label={`Read ${lead.data.title}`}><img src={leadImage} alt={leadAlt} loading="eager" fetchpriority="high" /></a>
+          {balke && !lead.data.featured_image && <figcaption>Peder Balke, <i>The North Cape by Moonlight</i> (1848). <a href="https://www.metmuseum.org/art/collection/search/441379">The Metropolitan Museum of Art</a>. Public domain.</figcaption>}
+        </figure>}
+      </article> : <section class="home-feature"><h1>{site.tagline}</h1><p>New writing forthcoming.</p><a href="/submit/">Submit your work</a></section>}
+      <aside class="home-weekly" aria-labelledby="home-weekly-title">
+        <h2 id="home-weekly-title">This Week</h2>
+        {weekly.map(({ label, entry })=><section class:list={['home-weekly-item', { 'home-weekly-art': entry && ['art','photography'].includes(entry.data.category) }]}>
+          <p class="home-label">{label}</p>
+          {entry ? <div class="home-weekly-item-content">
+            {entry.data.featured_image && <a class="home-weekly-image" href={url(entry)} aria-label={`View ${entry.data.title}`}><img src={entry.data.featured_image} alt={entry.data.featured_image_alt ?? ''} loading="lazy" /></a>}
+            <div class="home-weekly-text">
+              <h3><a href={url(entry)}>{entry.data.title}</a></h3>
+              {entry.data.excerpt && !['art','photography'].includes(entry.data.category) && <p class="home-deck">{entry.data.excerpt}</p>}
+              <p class="home-author"><a href={authorUrl(entry)}>{author(entry)}</a></p>
+            </div>
+          </div> : <p class="home-deck">New work forthcoming.</p>}
+        </section>)}
+      </aside>
+    </section>
+    <section class="home-latest" aria-labelledby="home-latest-title">
+      <div class="home-section-heading"><h2 id="home-latest-title">Latest Writing</h2><a href="/latest/">All new work <span aria-hidden="true">→</span></a></div>
+      {latest.length ? <div class="home-latest-grid">{latest.map(entry=>{
+        const lang = getOriginalLanguage(entry.data.original_language,entry.data.language_detail);
+        return <article class="home-latest-item">
+          <p class="home-label">{categoryLabels[entry.data.category] ?? entry.data.category}{lang && <> · <a href={`/languages/${lang.group}/`}>{lang.label}</a></>}</p>
+          <h3><a href={url(entry)}>{entry.data.title}</a></h3>
+          {entry.data.excerpt && <p class="home-deck">{entry.data.excerpt}</p>}
+          <p class="home-author"><a href={authorUrl(entry)}>{author(entry)}</a></p>
+        </article>;
+      })}</div>:<p>New writing will appear here.</p>}
+    </section>
+    {currentIssue && <section class="home-issue-ledger" aria-labelledby="home-issue-title">
+      <div class="home-issue-details">
+        <p class="home-label">{currentIssue.data.title}</p>
+        <h2 id="home-issue-title">{currentIssue.id==='january-2027'?'Our first quarterly issue':currentIssue.data.title}</h2>
+        <p class="home-deck">{currentIssue.data.published?'Read our latest issue online.':launchDate?`Launches ${launchDate}. Free to read online.`:currentIssue.data.description}</p>
+      </div>
+      <a class="home-text-link" href={`/issues/${currentIssue.id}/`}>Explore the issue <span aria-hidden="true">→</span></a>
+    </section>}
+    <section class="home-notices" aria-label="More from the magazine">
+      <article><p class="home-label">April 2027 · The Spring Annual</p><h2><a href="/submission-guidelines/">Submissions are open</a></h2><p class="home-deck">The Spring Annual will be published in print and digitally. Submissions are open to writers and artists from anywhere in the world.</p><a class="home-text-link" href="/submission-guidelines/">Read submission guidelines <span aria-hidden="true">→</span></a></article>
+      <article><p class="home-label">What's on</p><h2><a href="/whats-on/">The Nordic Calendar</a></h2><p class="home-deck">Literary gatherings, exhibitions and cultural traditions across the Nordic region.</p><a class="home-text-link" href="/whats-on/">Browse events <span aria-hidden="true">→</span></a></article>
+      <article><p class="home-label">About TSQ</p><h2><a href="/about/">A Nordic Literary &amp; Cultural Magazine</a></h2><p class="home-deck">Literature, arts and ideas from around the world, rooted in the Nordic region. Free quarterly online issues, with special print editions in April and October.</p><a class="home-text-link" href="/about/">About the magazine <span aria-hidden="true">→</span></a></article>
+    </section>
   </div>
 </BaseLayout>

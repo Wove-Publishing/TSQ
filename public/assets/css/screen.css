@@ -2443,3 +2443,105 @@ html.dark-mode .editorial-work { --article-accent: #a7c7df; }
   .editorial-work .gh-content > .manuscript-poem { overflow: visible; }
   .editorial-work .article-feature { break-inside: avoid; }
 }
+
+/* ==========================================================
+   HOME EDITORIAL FRONT PAGE — feature first, then curated work.
+   Isolated from article typography and existing interior pages.
+   ========================================================== */
+.home-editorial-page { --home-accent: #254f67; --home-rule: #a6b0b3; --paper: #faf9f5; }
+html.dark-mode .home-editorial-page { --home-accent: #a7c7df; --home-rule: #465461; --paper: #101419; }
+.home-editorial-page .wrap { width: min(1240px, calc(100% - 112px)); }
+.home-editorial-header .home-masthead-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 30px; padding: 26px 0 20px; }
+.home-masthead-brand { display: block; flex: 0 1 540px; width: min(540px, 52%); overflow: hidden; min-width: 0; }
+.home-masthead-brand img { width: 128.48%; max-width: none; height: auto; }
+html.dark-mode .home-masthead-brand img { filter: invert(1) hue-rotate(180deg); }
+.home-masthead-info { flex: 0 0 auto; padding-top: 6px; text-align: right; line-height: 1.35; }
+.home-masthead-info p { margin: 0 0 9px; font-size: 19px; }
+.home-masthead-actions { display: flex; justify-content: flex-end; align-items: center; gap: 15px; font-size: 16px; }
+.home-masthead-actions a + a { border-left: 1px solid var(--home-rule); padding-left: 15px; }
+.home-masthead-actions a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.home-primary-nav { border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.home-primary-nav .nav-list { justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 700; }
+.home-primary-nav .nav-list > li > a, .home-primary-nav .writing-menu > summary { padding: 14px 0; text-transform: uppercase; }
+.home-primary-nav .writing-menu > ul { font-weight: 400; line-height: 1.4; font-size: 15px; }
+.home-primary-nav .nav-list > li:last-child .writing-menu > ul { left: auto; right: 0; }
+.home-editorial-page .support-tab { display: none; } /* Support remains prominent in the masthead and footer. */
+.editorial-home { padding-bottom: 36px; line-height: 1.43; }
+.editorial-home h1, .editorial-home h2, .editorial-home h3 { letter-spacing: normal; font-weight: 700; margin: 0; overflow-wrap: break-word; }
+.editorial-home a:hover { color: var(--home-accent); text-decoration: underline; text-underline-offset: 4px; }
+.home-front { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(0,1fr); align-items: stretch; }
+.home-feature { padding: 31px 34px 22px 0; min-width: 0; }
+.home-label { font: 700 14px/1.35 var(--site-font); color: var(--home-accent); text-transform: uppercase; margin: 0 0 10px; }
+.home-feature h1 { font-size: clamp(38px, 4.2vw, 58px); line-height: 1.04; margin: 0 0 12px; }
+.home-feature-deck { font-size: clamp(19px, 1.85vw, 25px); line-height: 1.3; margin: 0 0 10px; }
+.home-author { font-size: 17px; line-height: 1.3; font-weight: 400; margin: 0; }
+.home-feature .home-author { font-size: 20px; margin-bottom: 19px; }
+.home-feature-figure { margin: 0; }
+.home-feature-figure img { width: 100%; aspect-ratio: 1.86; object-fit: cover; object-position: center; }
+.home-feature-figure figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.home-weekly { border-left: 1px solid var(--home-rule); padding: 31px 0 22px 30px; min-width: 0; }
+.home-weekly > h2, .home-section-heading > h2 { font-size: 24px; line-height: 1.15; color: var(--home-accent); text-transform: uppercase; }
+.home-weekly > h2 { border-bottom: 2px solid var(--home-accent); padding-bottom: 13px; margin-bottom: 17px; }
+.home-weekly-item { padding: 0 0 20px; margin: 0 0 20px; border-bottom: 1px solid var(--home-rule); }
+.home-weekly-item:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+.home-weekly-item h3, .home-latest-item h3 { font-size: clamp(24px, 2.3vw, 31px); line-height: 1.1; margin: 0 0 10px; }
+.home-deck { font-size: 18px; line-height: 1.35; color: var(--muted); margin: 0 0 10px; }
+.home-weekly-art .home-weekly-item-content { display: grid; grid-template-columns: 102px minmax(0,1fr); gap: 15px; align-items: start; }
+.home-weekly-art h3 { font-size: 24px; }
+.home-weekly-image img { width: 100%; height: auto; max-height: 150px; object-fit: contain; }
+.home-weekly-art .home-author { font-size: 16px; }
+.home-section-heading { border-top: 2px solid var(--ink); display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 17px 0 19px; }
+.home-section-heading > a { font-size: 17px; }
+.home-latest-grid, .home-notices { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.home-latest-item { min-width: 0; padding: 4px 21px 24px; border-left: 1px solid var(--home-rule); }
+.home-latest-item:first-child { border-left: 0; padding-left: 0; }
+.home-latest-item:last-child { padding-right: 0; }
+.home-latest { margin-bottom: 28px; }
+.home-issue-ledger { border-top: 2px solid var(--ink); display: flex; gap: 26px; align-items: center; justify-content: space-between; padding: 22px 0 25px; }
+.home-issue-ledger h2, .home-notices h2 { font-size: 30px; margin: 0 0 9px; line-height: 1.15; }
+.home-issue-ledger .home-deck { margin-bottom: 0; }
+.home-text-link { color: var(--home-accent); font-weight: 700; font-size: 18px; line-height: 1.4; }
+.home-issue-ledger > a { flex-shrink: 0; }
+.home-notices { border-top: 2px solid var(--ink); padding-top: 22px; }
+.home-notices > article { min-width: 0; border-left: 1px solid var(--home-rule); padding: 0 21px 10px; }
+.home-notices > article:first-child { border-left: 0; padding-left: 0; }
+.home-notices > article:last-child { padding-right: 0; }
+.home-notices h2 { font-size: 26px; }
+@media (max-width: 1100px) {
+  .home-editorial-page .wrap { width: calc(100% - 48px); }
+  .home-primary-nav .nav-list { font-size: 12px; gap: 8px; }
+  .home-feature { padding-right: 23px; }
+  .home-weekly { padding-left: 23px; }
+  .home-weekly-art .home-weekly-item-content { grid-template-columns: 80px minmax(0,1fr); gap: 12px; }
+}
+@media (max-width: 880px) {
+  .home-editorial-header .home-masthead-row { flex-direction: column; align-items: flex-start; gap: 14px; padding-bottom: 18px; }
+  .home-masthead-brand { flex: 0 1 auto; width: min(520px,100%); }
+  .home-masthead-info { text-align: left; }
+  .home-masthead-actions { justify-content: flex-start; flex-wrap: wrap; }
+  .home-primary-nav .desktop-nav { display: none; }
+  .home-primary-nav .mobile-nav { display: block; }
+  .home-primary-nav .nav-list { display: block; font-size: 15px; }
+  .home-primary-nav .writing-menu > ul { position: static; width: 100%; box-shadow: none; border: 0; border-left: 1px solid var(--home-rule); margin: 4px 0 10px 5px; padding: 0 18px; }
+  .home-primary-nav .nav-list > li > a, .home-primary-nav .writing-menu > summary { padding: 8px 0; }
+}
+@media (max-width: 760px) {
+  .home-editorial-page .wrap { width: calc(100% - 40px); }
+  .home-editorial-header .home-masthead-row { padding-top: 18px; gap: 9px; }
+  .home-masthead-info p { font-size: 17px; }
+  .home-masthead-actions { font-size: 14px; gap: 10px; }
+  .home-masthead-actions a + a { padding-left: 10px; }
+  .home-front { display: block; }
+  .home-feature { padding: 24px 0; }
+  .home-feature h1 { font-size: 42px; }
+  .home-feature .home-author { font-size: 18px; }
+  .home-feature-figure img { aspect-ratio: 1.5; }
+  .home-weekly { border-left: 0; border-top: 2px solid var(--ink); padding: 22px 0 24px; }
+  .home-weekly-art .home-weekly-item-content { grid-template-columns: 100px minmax(0,1fr); }
+  .home-weekly-item h3, .home-latest-item h3 { font-size: 27px; }
+  .home-latest-grid, .home-notices { grid-template-columns: 1fr; }
+  .home-latest-item, .home-notices > article { padding: 18px 0; border-left: 0; border-top: 1px solid var(--home-rule); }
+  .home-latest-item:first-child, .home-notices > article:first-child { border-top: 0; padding-top: 0; }
+  .home-issue-ledger { align-items: flex-start; flex-direction: column; gap: 13px; }
+  .home-section-heading > h2, .home-weekly > h2 { font-size: 22px; }
+}

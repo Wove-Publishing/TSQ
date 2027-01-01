@@ -1,0 +1,45 @@
+---
+import { site } from '../data/site';
+import { languageGroups } from '../data/originalLanguages';
+const entries = [
+  { label: 'Latest', href: '/latest/' },
+  { label: 'Poetry', href: '/writing/poetry/' },
+  { label: 'Fiction', href: '/writing/fiction/' },
+  { label: 'Essays & Criticism', href: '/writing/essays-criticism/' },
+  { label: 'Translation', href: '/writing/translation/' },
+  { label: 'Art', href: '/writing/art-photography/' },
+  { label: 'Languages', items: [{ label: 'All languages', href: '/languages/' }, ...languageGroups.map(group=>({ label: group.label, href: `/languages/${group.id}/` }))] },
+  { label: "What's on", href: '/whats-on/' },
+  { label: 'Issues', href: '/issues/' },
+  { label: 'Shop', href: '/shop/' },
+  { label: 'About', items: [
+    { label: 'About the magazine', href: '/about/' },
+    { label: 'Interviews', href: '/interviews/' },
+    { label: 'Contributors', href: '/contributors/' },
+    { label: 'Masthead', href: '/masthead/' },
+    { label: 'Contact', href: '/contact/' },
+  ]},
+];
+---
+<header class="wrap site-header home-editorial-header">
+  <div class="home-masthead-row">
+    <a class="home-masthead-brand" href="/" aria-label="The Scandinavian Quarterly home">
+      <img src="/assets/images/tsq-wordmark.png" width="1800" height="280" alt="The Scandinavian Quarterly" />
+    </a>
+    <div class="home-masthead-info">
+      <p>{site.tagline}</p>
+      <div class="home-masthead-actions">
+        <a href="/donate/">Donate</a><a href="#letters-heading">Newsletter</a><a href="/submit/">Submissions</a>
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode"><span class="theme-icon theme-icon-light">☼</span><span class="theme-icon theme-icon-dark">☾</span></button>
+      </div>
+    </div>
+  </div>
+  <nav class="primary-nav home-primary-nav" aria-label="Main navigation">
+    <div class="desktop-nav"><ul class="nav-list">
+      {entries.map(item=><li>{item.href?<a href={item.href}>{item.label}</a>:<details class="writing-menu"><summary>{item.label}</summary><ul>{item.items?.map(link=><li><a href={link.href}>{link.label}</a></li>)}</ul></details>}</li>)}
+    </ul></div>
+    <details class="mobile-nav"><summary>Menu <span aria-hidden="true">+</span></summary><ul class="nav-list">
+      {entries.map(item=><li>{item.href?<a href={item.href}>{item.label}</a>:<details class="writing-menu"><summary>{item.label}</summary><ul>{item.items?.map(link=><li><a href={link.href}>{link.label}</a></li>)}</ul></details>}</li>)}
+    </ul></details>
+  </nav>
+</header>

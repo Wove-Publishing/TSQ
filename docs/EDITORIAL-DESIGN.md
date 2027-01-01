@@ -31,3 +31,6 @@ The Scandinavian Quarterly should feel like a deliberately edited literary magaz
 The footer subscription block is called **Letters from the North**. Give it one heading and a concise invitation, followed by a simple, accessible Brevo form. Do not reintroduce a redundant magazine label or a decorative italic line explaining that it is a newsletter.
 
 When introducing new sections, ask whether each label, rule or line of text adds information or merely repeats the visual template. Keep only the former.
+
+## Editorial homepage (January 2027)
+Lead with one selected published work and an editorially credited image if available. The homepage-only compact masthead gives direct access to genres, languages, issues and support. Its weekly column highlights the latest poem, story and visual work; the latest-writing row excludes the lead and weekly pieces and prefers distinct contributors. Issue, submission, calendar and newsletter links remain available below. Do not duplicate the mission statement as a large introductory hero.
