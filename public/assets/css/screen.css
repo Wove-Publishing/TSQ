@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
-
 :root {
   --ink: #142b3b;
   --paper: #f5f1e7;
@@ -9,8 +7,10 @@
   --surface: #e9e6dc;
   --surface-alt: #b0bec1;
 
-  --serif: var(--gh-font-heading, 'Libre Baskerville'), Georgia, serif;
-  --sans: 'IBM Plex Sans', Arial, sans-serif;
+  --site-font: "Times New Roman", Times, "Liberation Serif", serif;
+  /* Legacy variable names are retained for existing component styles. */
+  --serif: var(--site-font);
+  --sans: var(--site-font);
 
   --ghost-accent-color: var(--red);
 }
@@ -56,7 +56,10 @@ a:hover {
 }
 
 button,
-input {
+input,
+select,
+textarea,
+optgroup {
   font: inherit;
 }
 
@@ -1726,7 +1729,7 @@ html.dark-mode .kg-bookmark-description {
 }
 
 .gh-content {
-  font-family: var(--gh-font-body, 'Libre Baskerville'), Georgia, serif;
+  font-family: var(--site-font);
 }
 
 /* =========================
@@ -2287,9 +2290,9 @@ html.dark-mode .kg-bookmark-description {
   font: 13px/1.7 var(--sans);
 }
 
-/* Editorial work pages. Keep the existing masthead, lists and brand intact. */
+/* Editorial work pages. Share the site typeface while preserving reading proportions. */
 .editorial-work {
-  --reading-serif: "Times New Roman", Times, "Liberation Serif", serif;
+  --reading-serif: var(--site-font);
   --article-accent: #233f56;
   --reading-size: 18px;
   --reading-leading: 1.55;
