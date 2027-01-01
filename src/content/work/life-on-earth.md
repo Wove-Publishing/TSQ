@@ -26,7 +26,8 @@ Those walls are riddled with holes, allowing beetles, slugs, and rainwater to fi
 
 This distressing experience sets off a stream of self-scrutiny and civilizational critique. Theis tries to make «emotional sense of his reaction.» He is «unmoved by forest fires, plane crashes, and landslides in Indonesia, yet killing four mice awakens something almost unbearable.»i The narrator expresses how it feels to be an environmentally conscious Western consumer in an age of climate and ecological crisis. How are we to live with ourselves when we know the harm we inflict on the natural world simply by being alive? This cognitive dissonance runs like a red thread through both *Habitat* and much of Ørntoft’s body of work.
 
-**Autobiography and Ecology**  
+## **Autobiography and Ecology**
+
 *Habitat* is rich in references to Ørntoft’s earlier books, especially his debut novel *Solar* (2019). Several scenes from that novel reappear in *Habitat*. The fact that *Solar*, like *Habitat*, draws on the author’s own experiences further blurs the boundary between the writer and his oeuvre. Like an environmentally conscious and hypersensitive Karl Ove Knausgård[ii], Ørntoft does not shy away from exposing his own flaws and vulnerabilities.
 
 Reading about the author’s many bad habits is as unsettling as it is fascinating. With a considerable measure of shame and self-awareness, Ørntoft writes about his addiction to online pornography and his frequent visits to prostitutes. He reads the manifesto of the Unabomber, Ted Kaczynski, and recognizes aspects of himself in the terrorist’s critique of modern civilization. He writes about his diagnoses, his drug use and his darkest thoughts. In Ørntoft’s fictional universe, everything is allowed, including what is forbidden.
@@ -35,7 +36,8 @@ Although the author’s own inner world occupies a great deal of space on the pa
 
 Every ecological system is made up of habitats, defined by Merriam-Webster as «the place or environment where a plant or animal naturally or normally lives and grows.»[iv] A habitat is a place where we feel at home. Theis’ core problem is that he doesn’t feel at home anywhere. He struggles to establish boundaries around his own existence on earth. He is unable to shield himself from the digital reality, which intrudes in the form of addictive online pornography and doomscrolling. He repeatedly allows himself to be drawn into deep, digital rabbit holes from which he struggles to find his way back out.
 
-**Digital Weeds and Dirty Supply Chains**  
+## **Digital Weeds and Dirty Supply Chains**
+
 Theis’ compulsive internet browsing leaves a distinct mark on the novel’s text. The internet gives him access to an inexhaustible flow of information, causing his notes to «grow like weeds.» This digital overgrowth nourishes the novel’s radical critique of contemporary civilization. In a lengthy and polemical stream of thought, he immerses himself in what he calls «the dirty realities» of the supposedly eco-friendly industries:
 
 Electric cars, solar panels, wind turbines. Mine after mine, supply chain after supply chain. (...) An electric car means dynamite blasted into the earth, mountaintops blown apart, bulldozers and excavators tearing into the ground; it means black smoke from coal and oil, toxins in lakes and rivers, the destruction of habitats (...)[v]
@@ -44,7 +46,8 @@ It is worth noting the term «supply chain», which recurs throughout the novel.
 
 Try to imagine the total volume of goods circulating through the global economy, from factory to consumer, from consumer to landfill, and then back into the cycle once more. It is an overwhelming, almost incomprehensible thought. Are we approaching the realm of the *hyperobject*?
 
-**From Hyperobject to Hyperabject**  
+## **From Hyperobject to Hyperabject**
+
 The concept of the *hyperobject* was coined by the philosopher Timothy Morton in 2012. It describes a phenomenon so vast in its spatial and temporal dimensions that it cannot be perceived in its entirety. In *All Art Is Ecological* (2025)[vi], Morton offers the following examples of hyperobjects: the «vast distribution processes» of evolution, the El Niño weather system, the «inner, invisible forces» of capitalism and the human unconscious. Not to mention the climate crisis, the ultimate hyperobject.
 
 In *Habitat*, Ørntoft engages with all these hyperobjects. He delves into geological epochs and prehistoric mass extinctions. He writes about the climate crisis, the biodiversity crisis and the financial crisis. He probes deeply into his own unconscious. He contemplates the planets and the solar system with a sense of wonder. Nothing is too large or unwieldy to find its way into Ørntoft’s fictional universe, not even the universe itself.
@@ -57,7 +60,8 @@ A *hyperabject* is a fusion of Morton’s concept of the hyperobject and Julia K
 
 The permafrost crater in Siberia is likely a consequence of the climate crisis.[viii] At the same time, it exceeds the limits of what we are capable of fully understanding or predicting. We do not know what tipping points may be triggered by the thawing of the tundra. In this sense, the crater becomes an image of the climate crisis’ unpredictable consequences. Like the monster in a psychological horror film, the climate crisis is both concrete and abstract, both subject and object. The climate crisis exists outside us, yet it is also within us. We have created it ourselves, but now it threatens to reshape the ecosystems in which we live, and upon which we depend.
 
-**A Planet Without an Atmosphere**  
+## **A Planet Without an Atmosphere**
+
 Partway through *Habitat*, we receive an early indication that it is not only the prospect of ecological collapse that troubles Theis: «I recognize it. As if my veins are tingling.»[ix] An anxiety attack is breathing down his neck. The first-person narrator’s recurring anxiety attacks can be traced back to a car accident he was involved in during his youth. The accident led to a diagnosis of PTSD and a declaration of partial disability. The experience has left him with a profound and persistent sense of unease.
 
 When, in adulthood, he is struck by another crushing anxiety attack, he finds himself unable to connect with the world around him. Everything appears unreal: «Every surface I touch feels artificial, the streets, the sky, the stairs at the publishing house; it is as though I am moving through a dream, a simulation, a video game (...)»[x] This description again calls to mind Timothy Morton, who in *All Art Is Ecological* writes that «[t]he feeling of not-quite-being-real is precisely the feeling of being in a catastrophe.»vi
@@ -66,7 +70,8 @@ Reading about Theis’s personal breakdown is like witnessing a catastrophe unfo
 
 Unlike Obstfelder, however, Theis has not merely «arrived on the wrong planet»; he *is* a damaged planet, a «planet without an atmosphere.»[xii] In this way, the author’s psychological collapse merges with both the Earth itself and the ecosystems that sustain life. The boundaries between self and world dissolve. His habitat has been shattered and dispersed.
 
-**The Art of Restoring a Habitat**  
+## **The Art of Restoring a Habitat**
+
 In recent years, the loss of biodiversity and natural habitats has received increasing attention in the media, but the destruction of wild nature continues unabated. Old-growth forests and wetlands are giving way to data centres and motorways. Among the consequences of such policies is «habitat fragmentation», the process by which the living environments of different species become increasingly divided and disconnected.
 
 As a scholar of literature and media, I should be cautious about venturing too far into the domain of biology. I will therefore limit myself to pointing out a possible semantic parallel: In 2026, it feels like we are living through a period of *cultural habitat fragmentation*, one that breaks apart our metaphorical habitats and ways of inhabiting the world. This fragmentation threatens to impair our ability to perceive, feel and make sense of reality. We rarely see the same things on our tiny mobile screens, and it is becoming increasingly difficult to determine whether what we are seeing is true.

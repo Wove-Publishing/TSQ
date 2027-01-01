@@ -13,7 +13,8 @@ first_publication_url: https://writetheworld.org/viewing-a-piece/1655848?backUrl
 compilation_eligible: false
 excerpt: Originally published as part of the ‘Write the Word’ short story competition
 ---
-**Age six**
+## **Age six**
+
 
 We put the plush toy in the middle of the bed, between our bent knees. The Pokémon sat, head tilted to the left, its colour worn from love. To the kingdom, it was king, but to us it was something closer to a child. We called it a virtual town (even though it wasn’t digital), *ours,* but in truth it was more than that: a cluster of memories where time seemed to move faster than anywhere else. Those were the memories we used to be able to enter, and now we can’t, simply because we can’t.
 
@@ -33,7 +34,8 @@ Realms appeared and disappeared. Characters died and returned. The game never la
 
 
 
-**Age eleven**
+## **Age eleven**
+
 
 “Let’s try again,” I said. We placed the Pokémon down again; this time its skin was dusted while it was left in the cupboard. We no longer hugged stuffed toys when sleeping, when our dreams were no longer of unicorns and birthdays. It scared us, I think, growing up.
 
@@ -55,7 +57,8 @@ Looking back now, I call our town, perhaps because a human desires what they can
 
 
 
-**Age fourteen**
+## **Age fourteen**
+
 
 I often compare high school to a disoriented micro-society. Packed hallways, a loud canteen, classes where teachers drone on about some boring subject for hours. Most times, I’d sit resting my chin on my hand, sketching faces into my notes instead of formulas, with my ears perked up, waiting to overhear another interesting conversation. I had made a habit of people-watching and noticing little details about my classmates. It was during financial maths that I heard them: a girl with a short bob decorated with star clips, and the boy with whom I had shared exactly one conversation.
 

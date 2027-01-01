@@ -28,7 +28,7 @@ const canonicalUrl = canonical ?? new URL(Astro.url.pathname, site.url).toString
   <link rel="icon" href="/assets/images/tsq-icon.png" />
   <link rel="apple-touch-icon" href="/assets/images/tsq-icon.png" />
   <script is:inline>(function(){if(localStorage.getItem('tsq-theme')==='dark')document.documentElement.classList.add('dark-mode')})();</script>
-  <link rel="stylesheet" href={isArticle ? "/assets/css/screen.css?v=editorial-20270101" : "/assets/css/screen.css"} />
+  <link rel="stylesheet" href={isArticle ? "/assets/css/screen.css?v=editorial-20270101b" : "/assets/css/screen.css"} />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -37,6 +37,6 @@ const canonicalUrl = canonical ?? new URL(Astro.url.pathname, site.url).toString
   <NewsletterSignup />
   <Footer />
   <script src="https://sibforms.com/forms/end-form/build/main.js" defer></script>
-  <script src={isArticle ? "/assets/js/main.js?v=editorial-20270101" : "/assets/js/main.js"} defer></script>
+  <script src={isArticle ? "/assets/js/main.js?v=editorial-20270101b" : "/assets/js/main.js"} defer></script>
 </body>
 </html>

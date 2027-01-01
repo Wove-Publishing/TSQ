@@ -2344,6 +2344,18 @@ html.dark-mode .editorial-work { --article-accent: #a7c7df; }
 .editorial-work .gh-content h2 { font-size: 29px; }
 .editorial-work .gh-content h3 { font-size: 24px; }
 .editorial-work .gh-content h4 { font-size: 20px; }
+/* Preserve the weight and scale of existing bold section labels, while giving
+   their semantic headings an independent line and comfortable separation. */
+.editorial-work.work-prose .gh-content h2:has(> strong:only-child) {
+  font-size: var(--reading-size);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: normal;
+  margin-top: 1.65em;
+  margin-bottom: .65em;
+}
+.editorial-work.work-prose .gh-content h2:first-child { margin-top: 0; }
+.editorial-work.work-prose .gh-content :is(h2,h3,h4) + p { text-indent: 0; }
 .editorial-work .gh-content a, .article-sidebar a { color: var(--article-accent); text-decoration-color: currentColor; }
 .editorial-work .gh-content > p { hyphens: none; }
 /* Traditional first-line indentation for consecutive prose paragraphs only.
