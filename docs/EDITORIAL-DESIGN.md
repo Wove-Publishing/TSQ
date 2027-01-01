@@ -12,7 +12,8 @@ The Scandinavian Quarterly should feel like a deliberately edited literary magaz
 
 ## Type and metadata
 
-* Use Libre Baskerville for literary titles and extended reading, and IBM Plex Sans for interface text.
+* Use Times New Roman for all work-page reading text, titles, bylines and the related-work sidebar: 18px on desktop, 17px on small screens, 1.55 line height for prose and verse. Prose uses first-line indentation for consecutive ordinary paragraphs; poetry keeps its existing lineation, stanzas and author-specific alignment, without added paragraph indentation. Preserve Libre Baskerville for other pages and IBM Plex Sans for interface text.
+* Work pages have a compact metadata and cross-genre reading sidebar, with X, Facebook, email, copy-link and print controls. On narrow screens the share controls sit above the work and the sidebar follows it. Keep related entries public, exclude the current work, and include a mix of genres.
 * Keep secondary headings proportionate to their content. Most informational page titles do not need display scale.
 * Labels are for meaningful metadata, such as genre, language, date or issue status. Render these in natural sentence case without exaggerated letter spacing. Navigation and masthead conventions can use capitals when warranted.
 * Keep bylines, genres and dates close to article titles rather than floating a separate eyebrow label above every heading.

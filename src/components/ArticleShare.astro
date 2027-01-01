@@ -1,0 +1,28 @@
+---
+interface Props { url: string; title: string; }
+const { url, title } = Astro.props;
+const encodedUrl = encodeURIComponent(url);
+const encodedTitle = encodeURIComponent(title);
+---
+<nav class="article-share" aria-label="Share this work" data-article-share data-url={url}>
+  <span class="article-share-label">Share</span>
+  <div class="article-share-controls">
+    <a class="article-share-control" href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X" title="Share on X">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.5 2H22l-7.7 8.8L23.4 22h-7.1l-5.6-7.2L4.4 22H.9l8.2-9.4L.4 2h7.3l5.1 6.7L18.5 2Zm-1.2 18h1.9L6.6 3.9h-2L17.3 20Z"/></svg>
+    </a>
+    <a class="article-share-control" href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook" title="Share on Facebook">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.4 21v-8h2.7l.4-3h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.8a22 22 0 0 0-2.5-.2c-2.5 0-4.1 1.5-4.1 4.3V10H8.4v3h2.7v8z"/></svg>
+    </a>
+    <a class="article-share-control" href={`mailto:?subject=${encodedTitle}&body=${encodedUrl}`} aria-label="Share by email" title="Share by email">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m4 6 8 7 8-7"/></svg>
+    </a>
+    <button class="article-share-control" type="button" data-copy-article aria-label="Copy link" title="Copy link">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L11 6.1m3 4.4a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l2.2-2.2"/></svg>
+    </button>
+    <button class="article-share-control" type="button" data-print-article aria-label="Print this work" title="Print this work">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7zm10-2h1"/></svg>
+    </button>
+  </div>
+  <span class="article-share-status" role="status" aria-live="polite"></span>
+  <input class="article-copy-fallback" aria-label="Article link to copy" type="url" value={url} readonly hidden />
+</nav>

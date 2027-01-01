@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ManuscriptPoem from '../../components/ManuscriptPoem.astro';
+import ArticleShare from '../../components/ArticleShare.astro';
+import { site } from '../../data/site';
 import { getCollection, getEntry, render } from 'astro:content';
 import { getOriginalLanguage } from '../../data/originalLanguages';
 export async function getStaticPaths(){ const work=await getCollection('work',({data})=>!data.draft); return work.map(entry=>({params:{id:entry.id},props:{entry}})); }
@@ -27,17 +29,69 @@ const contributor=await getEntry('contributors', d.contributor);
 const authorName=contributor?.data.name ?? d.contributor.replace(/-/g,' ');
 const date=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric'}).format(d.publish_date);
 const labels:Record<string,string>={poetry:'Poetry',fiction:'Fiction',essay:'Essay',criticism:'Criticism',translation:'Translation',art:'Art',photography:'Photography',interview:'Interview'};
+const sectionPaths: Record<string,string> = {poetry:'/writing/poetry/',fiction:'/writing/fiction/',essay:'/writing/essays-criticism/',criticism:'/writing/essays-criticism/',translation:'/writing/translation/',art:'/writing/art-photography/',photography:'/writing/art-photography/',interview:'/interviews/'};
+const issue = d.issue ? await getEntry('issues', d.issue) : undefined;
+const canonicalUrl = new URL(`/work/${entry.id}/`, site.url).href;
+// One item from each reading family avoids a sidebar filled entirely with poems.
+// Prefer issue companions, then editor-featured work, then the newest public work.
+const candidates = (await getCollection('work', ({data, id}) => !data.draft && id !== entry.id))
+  .sort((a,b) => Number(Boolean(d.issue && b.data.issue === d.issue)) - Number(Boolean(d.issue && a.data.issue === d.issue))
+    || Number(b.data.featured) - Number(a.data.featured)
+    || b.data.publish_date.valueOf() - a.data.publish_date.valueOf() || a.id.localeCompare(b.id));
+const related: typeof candidates = [];
+for (const family of [['poetry'], ['fiction'], ['essay','criticism','translation','interview']]) {
+  const match = candidates.find(w => family.includes(w.data.category));
+  if (match) related.push(match);
+}
+for (const candidate of candidates) {
+  if (related.length >= 3) break;
+  if (!related.some(w => w.id === candidate.id)) related.push(candidate);
+}
+const recommendations = await Promise.all(related.map(async w => {
+  const c = await getEntry('contributors', w.data.contributor);
+  return { entry: w, name: c?.data.name ?? w.data.contributor.replace(/-/g,' ') };
+}));
+const proseLayout = ['fiction','essay','criticism','translation','interview'].includes(d.category);
 ---
-<BaseLayout title={d.title} description={d.excerpt ?? `${d.title} by ${authorName}, published in The Scandinavian Quarterly.`}>
-<article class:list={["standard-page", "work-article", { "work-poetry": d.category === "poetry", "poetry-centered": d.category === "poetry" && d.poetry_alignment === "center", "compact-poetry-lines": compactPoetryLines, "poetry-hard-breaks": poetryHardBreaks }]}><header class="page-heading wrap"><h1>{d.title}</h1><p class="standfirst">by <a href={`/contributors/${d.contributor}/`}>{authorName}</a></p><div class="article-meta"><span>{labels[d.category] ?? d.category}</span><span>{date}</span>{originalLanguage && <a href={`/languages/${originalLanguage.group}/`}>Originally in {originalLanguage.label}</a>}{d.issue && <a href={`/issues/${d.issue}/`}>Issue: {d.issue.replace(/-/g,' ')}</a>}</div></header>{d.featured_image && <div class="article-feature"><img src={d.featured_image} alt={d.featured_image_alt ?? ''} /></div>}<div class="gh-content" lang={publicationLanguage?.htmlLang || undefined}>{d.previously_published && <p class="reprint-note" lang="en">This work was first published{d.first_publication_title ? <> in <em>{d.first_publication_title}</em></> : null}{d.first_publication_date ? <> ({d.first_publication_date})</> : null}.{d.first_publication_url && <> <a href={d.first_publication_url}>View the original publication </a></>}</p>}{manuscriptLayout ? <ManuscriptPoem source={poemSource} alignment={d.poetry_alignment} /> : <Content />}
+<BaseLayout title={d.title} description={d.excerpt ?? `${d.title} by ${authorName}, published in The Scandinavian Quarterly.`} canonical={canonicalUrl} articleImage={d.featured_image} isArticle>
+<article class:list={["standard-page", "work-article", "editorial-work", "wrap", { "work-prose": proseLayout, "work-poetry": d.category === "poetry", "poetry-centered": d.category === "poetry" && d.poetry_alignment === "center", "compact-poetry-lines": compactPoetryLines, "poetry-hard-breaks": poetryHardBreaks }]}>
+  <header class="editorial-work-heading">
+    <a class="article-genre" href={sectionPaths[d.category]}>{labels[d.category] ?? d.category}</a>
+    <h1>{d.title}</h1>
+    <p class="article-byline"><a href={`/contributors/${d.contributor}/`}>{authorName}</a></p>
+    <p class="article-mobile-date"><time datetime={d.publish_date.toISOString()}>{date}</time></p>
+  </header>
+  <ArticleShare url={canonicalUrl} title={`${d.title} by ${authorName} | ${site.title}`} />
+  <div class="editorial-work-body">
+    {d.featured_image && <figure class="article-feature"><img src={d.featured_image} alt={d.featured_image_alt ?? ''} /></figure>}
+    <div class="gh-content" lang={publicationLanguage?.htmlLang || undefined}>{d.previously_published && <p class="reprint-note" lang="en">This work was first published{d.first_publication_title ? <> in <em>{d.first_publication_title}</em></> : null}{d.first_publication_date ? <> ({d.first_publication_date})</> : null}.{d.first_publication_url && <> <a href={d.first_publication_url}>View the original publication </a></>}</p>}{manuscriptLayout ? <ManuscriptPoem source={poemSource} alignment={d.poetry_alignment} /> : <Content />}
 {originalLanguage && d.english_summary && <aside class="original-summary" lang="en"><h2>About this work</h2><p>{d.english_summary}</p></aside>}
 {originalLanguage && d.english_translation && <section class="original-translation" lang="en" aria-label="English translation"><p class="eyebrow">English translation</p>{d.english_title && <h2>{d.english_title}</h2>}<div class="translation-text">{translationParts.map(part => part.startsWith("*") && part.endsWith("*") ? <em>{part.slice(1,-1)}</em> : part)}</div>{d.translator && <p class="translation-credit">Translated by {d.translator}</p>}</section>}
 {d.swedish_translation && <section class="original-translation" lang="sv" aria-label="Svensk översättning"><p class="eyebrow">Svensk översättning</p>{d.swedish_title && <h2>{d.swedish_title}</h2>}<div class="translation-text">{d.swedish_translation}</div>{d.translator && <p class="translation-credit" lang="en">Translated by {d.translator}</p>}</section>}
-<hr/><p lang="en"><a href={`/contributors/${d.contributor}/`}>More from {authorName} </a></p></div></article>
+<div class="article-end" lang="en"><a href={`/contributors/${d.contributor}/`}>More from {authorName}</a></div>
+    </div>
+  </div>
+  <aside class="article-sidebar" aria-label="About this work and further reading">
+    <section class="article-sidebar-meta">
+      <h2>Filed under</h2>
+      <div class="article-sidebar-tags"><a href={sectionPaths[d.category]}>{labels[d.category] ?? d.category}</a>{originalLanguage && <a href={`/languages/${originalLanguage.group}/`}>{originalLanguage.label}</a>}</div>
+      <div class="article-publication"><span>{d.previously_published ? 'Published by TSQ' : 'Originally published'}</span><time datetime={d.publish_date.toISOString()}>{date}</time>{originalLanguage && <span>Originally in {originalLanguage.label}</span>}{issue && <a href={`/issues/${issue.id}/`}>{issue.data.published ? 'Read this issue: ' : 'Issue: '}{issue.data.title}</a>}</div>
+    </section>
+    {recommendations.length > 0 && <section class="article-sidebar-related" aria-label="More from TSQ">
+      <h2>More from TSQ</h2>
+      {recommendations.map(({entry: w, name}) => <div class="article-related-item">
+        <p class="article-related-genre">{labels[w.data.category] ?? w.data.category}</p>
+        <h3><a href={`/work/${w.id}/`}>{w.data.title}</a></h3>
+        {w.data.excerpt && <p class="article-related-excerpt">{w.data.excerpt}</p>}
+        <a class="article-related-author" href={`/contributors/${w.data.contributor}/`}>{name}</a>
+      </div>)}
+    </section>}
+  </aside>
+</article>
 </BaseLayout>
 
 <style is:global>
-  .work-poetry.poetry-centered .gh-content > p:not(.reprint-note):not(:last-child) {
+  .work-poetry.poetry-centered .gh-content > p:not(.reprint-note) {
     text-align: center;
   }
 </style>

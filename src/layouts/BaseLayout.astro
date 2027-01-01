@@ -3,8 +3,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 import { site } from '../data/site';
-interface Props { title?: string; description?: string; canonical?: string; }
-const { title, description = site.description, canonical } = Astro.props;
+interface Props { title?: string; description?: string; canonical?: string; isArticle?: boolean; articleImage?: string; }
+const { title, description = site.description, canonical, isArticle = false, articleImage } = Astro.props;
 const fullTitle = title ? `${title} · ${site.title}` : site.title;
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, site.url).toString();
 ---
@@ -16,10 +16,19 @@ const canonicalUrl = canonical ?? new URL(Astro.url.pathname, site.url).toString
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonicalUrl} />
+  {isArticle && <>
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={site.title} />
+    {articleImage && <meta property="og:image" content={new URL(articleImage, site.url).href} />}
+    <meta name="twitter:card" content={articleImage ? 'summary_large_image' : 'summary'} />
+  </>}
   <link rel="icon" href="/assets/images/tsq-icon.png" />
   <link rel="apple-touch-icon" href="/assets/images/tsq-icon.png" />
   <script is:inline>(function(){if(localStorage.getItem('tsq-theme')==='dark')document.documentElement.classList.add('dark-mode')})();</script>
-  <link rel="stylesheet" href="/assets/css/screen.css" />
+  <link rel="stylesheet" href={isArticle ? "/assets/css/screen.css?v=editorial-20270101" : "/assets/css/screen.css"} />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,6 +37,6 @@ const canonicalUrl = canonical ?? new URL(Astro.url.pathname, site.url).toString
   <NewsletterSignup />
   <Footer />
   <script src="https://sibforms.com/forms/end-form/build/main.js" defer></script>
-  <script src="/assets/js/main.js" defer></script>
+  <script src={isArticle ? "/assets/js/main.js?v=editorial-20270101" : "/assets/js/main.js"} defer></script>
 </body>
 </html>

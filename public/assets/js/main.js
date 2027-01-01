@@ -69,6 +69,26 @@
         document.body.append(supportTab);
     }
 
+    /* Article share controls: links above work without script; copy and print are progressive enhancements. */
+    document.querySelectorAll('[data-article-share]').forEach(share => {
+        const status = share.querySelector('.article-share-status');
+        const fallback = share.querySelector('.article-copy-fallback');
+        const copy = share.querySelector('[data-copy-article]');
+        copy?.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(share.dataset.url);
+                fallback.hidden = true;
+                status.textContent = 'Copied';
+            } catch {
+                fallback.hidden = false;
+                fallback.focus();
+                fallback.select();
+                status.textContent = 'Select and copy the link';
+            }
+        });
+        share.querySelector('[data-print-article]')?.addEventListener('click', () => window.print());
+    });
+
     /* Contributor directory */
     const directory = document.querySelector('.directory');
 
