@@ -8,7 +8,7 @@ is_translation: false
 publish_date: 2026-10-30
 featured_image: /assets/images/saunatonttu-at-the-lakeside-sauna.jpg
 featured: false
-draft: false
+draft: true
 previously_published: false
 first_publication_date: 2026-10-30
 compilation_eligible: true
